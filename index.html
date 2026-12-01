@@ -3,10 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Repaso SOM: Temas 4 y 5 - Sistemas Operativos</title>
-    <!-- Carga de Tailwind CSS -->
+    <title>Unidad 2: Redes LAN (1º SMR) - Estudio y Test</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Configuración de Tailwind para modo oscuro por clase -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -19,1240 +18,920 @@
             }
         }
     </script>
-    <!-- Fuente Inter -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Iconos FontAwesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        /* Animaciones suaves y utilidades personalizadas */
-        .fade-in {
-            animation: fadeIn 0.3s ease-in-out;
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        /* Personalización de la barra de desplazamiento */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: transparent;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
-            border-radius: 4px;
-        }
-        .dark ::-webkit-scrollbar-thumb {
-            background: #475569;
-        }
-    </style>
 </head>
-<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 transition-colors duration-300 font-sans min-h-screen flex flex-col">
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans transition-colors duration-200 min-h-screen flex flex-col">
 
-    <!-- Barra de Navegación Superior -->
-    <header class="sticky top-0 z-50 bg-white/90 dark:bg-slate-800/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-700 shadow-sm">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-            <!-- Logo / Título -->
-            <div class="flex items-center space-x-3">
-                <div class="bg-indigo-600 text-white p-2 rounded-xl shadow-md">
-                    <i class="fa-solid fa-hard-drive text-lg"></i>
+    <!-- Header / Navbar -->
+    <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-lg shadow-md">
+                    LAN
                 </div>
                 <div>
-                    <h1 class="font-bold text-lg sm:text-xl tracking-tight text-slate-900 dark:text-white leading-none">Repaso SOM</h1>
-                    <p class="text-xs text-slate-500 dark:text-slate-400 hidden sm:block">Temas 4 y 5 • Almacenamiento y Archivos</p>
+                    <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-white leading-tight">
+                        Unidad 2: Redes de Área Local
+                    </h1>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">1º SMR · Apuntes Completos & Examen</p>
                 </div>
             </div>
 
-            <!-- Controles de Navegación y Tema -->
-            <div class="flex items-center space-x-2 sm:space-x-4">
-                <nav class="flex bg-slate-100 dark:bg-slate-700/70 p-1 rounded-xl">
-                    <button id="btn-tab-notes" onclick="switchTab('notes')" class="px-3 sm:px-4 py-1.5 rounded-lg text-sm font-semibold transition-all bg-white dark:bg-slate-600 text-indigo-600 dark:text-indigo-300 shadow-sm">
-                        <i class="fa-solid fa-book-open mr-1.5"></i>Apuntes
+            <div class="flex items-center gap-2">
+                <!-- Navigation Tabs -->
+                <nav class="flex bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200 dark:border-slate-700">
+                    <button id="tab-study" onclick="switchTab('study')" class="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-400 shadow-sm">
+                        📖 Temario (15 Puntos)
                     </button>
-                    <button id="btn-tab-quiz" onclick="switchTab('quiz')" class="px-3 sm:px-4 py-1.5 rounded-lg text-sm font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
-                        <i class="fa-solid fa-gamepad mr-1.5"></i>Test (50)
+                    <button id="tab-quiz" onclick="switchTab('quiz')" class="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+                        📝 Modo Examen (5 Opciones)
                     </button>
                 </nav>
 
-                <!-- Botón Modo Oscuro / Claro -->
-                <button id="theme-toggle" onclick="toggleTheme()" aria-label="Cambiar tema" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-amber-300 hover:bg-slate-200 dark:hover:bg-slate-600 transition-all shadow-sm">
-                    <i id="theme-icon" class="fa-solid fa-moon text-lg"></i>
+                <!-- Dark Mode Button -->
+                <button id="theme-toggle" onclick="toggleDarkMode()" aria-label="Cambiar modo oscuro" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-amber-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors shadow-sm">
+                    <span id="theme-icon" class="text-base leading-none">🌙</span>
                 </button>
             </div>
         </div>
     </header>
 
-    <!-- Contenedor Principal -->
-    <main class="flex-grow max-w-4xl w-full mx-auto px-4 sm:px-6 py-8">
+    <!-- Main Container -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8">
 
-        <!-- ========================================== -->
-        <!-- SECCIÓN 1: APUNTES DESARROLLADOS           -->
-        <!-- ========================================== -->
-        <section id="section-notes" class="fade-in space-y-8">
-            
-            <!-- TEMA 4 -->
-            <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 dark:border-slate-700 space-y-6">
-                <div class="border-b border-slate-200 dark:border-slate-700 pb-4">
-                    <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-900/40 px-3 py-1 rounded-full">Bloque 1</span>
-                    <h3 class="text-2xl font-bold mt-2 text-slate-900 dark:text-white">Tema 4: Introducción a los Sistemas Operativos</h3>
+        <!-- ==================== TAB 1: TEMARIO COMPLETO ==================== -->
+        <section id="view-study" class="space-y-6">
+            <!-- Search & Quick Filter -->
+            <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row gap-3 items-center justify-between">
+                <div class="relative w-full sm:w-96">
+                    <input type="text" id="search-input" oninput="filterTopics()" placeholder="Buscar concepto (ej. TCP, DHCP, CSMA/CA, ping...)" class="w-full pl-9 pr-4 py-2 text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-slate-900 dark:text-slate-100 placeholder-slate-400">
+                    <span class="absolute left-3 top-2.5 text-slate-400 text-sm">🔍</span>
                 </div>
-
-                <!-- Apartado 1 -->
-                <div class="space-y-3">
-                    <h4 class="text-lg font-bold text-indigo-600 dark:text-indigo-400 flex items-center">
-                        <span class="w-7 h-7 rounded-lg bg-indigo-100 dark:bg-indigo-900/60 flex items-center justify-center mr-2 text-sm">1</span>
-                        Unidades de almacenamiento
-                    </h4>
-                    <ul class="space-y-2 text-slate-700 dark:text-slate-300 leading-relaxed pl-2">
-                        <li><strong class="text-slate-900 dark:text-white">• Unidad física:</strong> Es el dispositivo de hardware real que utilizamos para guardar información y programas (por ejemplo: un disco duro HDD, un CD-ROM o una disquetera FDD).</li>
-                        <li><strong class="text-slate-900 dark:text-white">• Unidad lógica:</strong> Es la representación virtual que hace el sistema operativo de cada una de esas unidades físicas para poder gestionarlas.</li>
-                        <li><strong class="text-slate-900 dark:text-white">• Asignación de letras (en Windows/DOS):</strong>
-                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-2">
-                                <div class="bg-slate-50 dark:bg-slate-700/50 p-3 rounded-xl border border-slate-200 dark:border-slate-600">
-                                    <span class="font-bold text-indigo-600 dark:text-indigo-400 block">A: y B:</span>
-                                    <span class="text-sm">Reservadas históricamente para la primera y segunda unidad de disquete.</span>
-                                </div>
-                                <div class="bg-slate-50 dark:bg-slate-700/50 p-3 rounded-xl border border-slate-200 dark:border-slate-600">
-                                    <span class="font-bold text-indigo-600 dark:text-indigo-400 block">C: y D:</span>
-                                    <span class="text-sm">C: para el disco duro principal. D: para el 2º disco duro, partición o lector CD-ROM.</span>
-                                </div>
-                                <div class="bg-slate-50 dark:bg-slate-700/50 p-3 rounded-xl border border-slate-200 dark:border-slate-600">
-                                    <span class="font-bold text-indigo-600 dark:text-indigo-400 block">E: en adelante</span>
-                                    <span class="text-sm">Para siguientes discos duros, unidades ópticas o particiones adicionales.</span>
-                                </div>
-                            </div>
-                        </li>
-                    </ul>
-                </div>
-
-                <!-- Apartado 2 -->
-                <div class="space-y-3 pt-4 border-t border-slate-100 dark:border-slate-700/70">
-                    <h4 class="text-lg font-bold text-indigo-600 dark:text-indigo-400 flex items-center">
-                        <span class="w-7 h-7 rounded-lg bg-indigo-100 dark:bg-indigo-900/60 flex items-center justify-center mr-2 text-sm">2</span>
-                        Organización y Estructura del Disco Duro
-                    </h4>
-                    <p class="text-slate-700 dark:text-slate-300">Un disco (HDD, FDD) es un soporte electromecánico de almacenamiento <strong>no volátil</strong> (no pierde datos al apagarlo) que posee dos estructuras:</p>
-                    
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-2">
-                        <!-- Estructura Física -->
-                        <div class="bg-amber-50/70 dark:bg-amber-900/10 border border-amber-200 dark:border-amber-800/40 p-4 rounded-xl space-y-2">
-                            <h5 class="font-bold text-amber-800 dark:text-amber-300 flex items-center">
-                                <i class="fa-solid fa-microchip mr-2"></i>Estructura Física (De fábrica)
-                            </h5>
-                            <p class="text-xs text-amber-700 dark:text-amber-400">Viene definida en el proceso de fabricación:</p>
-                            <ul class="text-sm space-y-1.5 text-slate-700 dark:text-slate-300">
-                                <li><strong>• Caras (Heads):</strong> Cada uno de los dos lados de un plato del disco.</li>
-                                <li><strong>• Pistas (Tracks):</strong> Círculos concéntricos en los que se divide cada cara. Su número determina la capacidad.</li>
-                                <li><strong>• Cilindros:</strong> Conjunto de pistas con el mismo número en todos los platos apilados (se usa más este término que pista).</li>
-                                <li><strong>• Sectores:</strong> Cada una de las divisiones o "porciones" en las que se corta una pista.</li>
-                                <li><strong>• Peine y Cabezas:</strong> Brazo mecánico que mueve las cabezas de lectura/escritura sobre las caras.</li>
-                            </ul>
-                        </div>
-
-                        <!-- Estructura Lógica -->
-                        <div class="bg-emerald-50/70 dark:bg-emerald-900/10 border border-emerald-200 dark:border-emerald-800/40 p-4 rounded-xl space-y-2">
-                            <h5 class="font-bold text-emerald-800 dark:text-emerald-300 flex items-center">
-                                <i class="fa-solid fa-sitemap mr-2"></i>Estructura Lógica (Al formatear)
-                            </h5>
-                            <p class="text-xs text-emerald-700 dark:text-emerald-400">La crea el usuario cuando da formato al disco:</p>
-                            <ul class="text-sm space-y-1.5 text-slate-700 dark:text-slate-300">
-                                <li><strong>• Cluster (unidad de asignación):</strong> Conjunto contiguo de sectores. Es la <u>unidad mínima</u> de almacenamiento que se lee o escribe.</li>
-                                <li><strong>• Sector de arranque (Boot):</strong> Situado en el <strong>sector 0</strong>. Contiene el cargador del SO y la tabla <strong>BPB</strong> (parámetros físicos).</li>
-                                <li><strong>• Tabla FAT:</strong> Es el "índice" del disco; indica al SO en qué clústeres está guardado cada archivo.</li>
-                                <li><strong>• Directorio raíz:</strong> Primera carpeta de la jerarquía (<code class="bg-slate-200 dark:bg-slate-700 px-1 rounded">C:\</code> o <code class="bg-slate-200 dark:bg-slate-700 px-1 rounded">/</code>). Tiene tamaño fijo y guarda metadatos (nombre, tamaño, fecha...).</li>
-                                <li><strong>• Área de datos:</strong> Zona más grande del disco donde se guardan los archivos y subcarpetas.</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Apartado 3 -->
-                <div class="space-y-3 pt-4 border-t border-slate-100 dark:border-slate-700/70">
-                    <h4 class="text-lg font-bold text-indigo-600 dark:text-indigo-400 flex items-center">
-                        <span class="w-7 h-7 rounded-lg bg-indigo-100 dark:bg-indigo-900/60 flex items-center justify-center mr-2 text-sm">3</span>
-                        Particiones de disco
-                    </h4>
-                    <p class="text-slate-700 dark:text-slate-300">Consiste en dividir el disco en partes asignando tamaño y estructura a cada una para que el SO pueda trabajar. Hay <strong>3 tipos</strong>:</p>
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-700/40 border border-slate-200 dark:border-slate-600">
-                            <span class="font-bold text-slate-900 dark:text-white block mb-1">1. Primaria</span>
-                            <p class="text-sm text-slate-600 dark:text-slate-300">Máximo <strong>4 por disco</strong>. Es donde se instala habitualmente el Sistema Operativo.</p>
-                        </div>
-                        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-700/40 border border-slate-200 dark:border-slate-600">
-                            <span class="font-bold text-slate-900 dark:text-white block mb-1">2. Extendida</span>
-                            <p class="text-sm text-slate-600 dark:text-slate-300">Máximo <strong>1 por disco</strong>. Sirve como contenedor para meter dentro particiones lógicas.</p>
-                        </div>
-                        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-700/40 border border-slate-200 dark:border-slate-600">
-                            <span class="font-bold text-slate-900 dark:text-white block mb-1">3. Lógica</span>
-                            <p class="text-sm text-slate-600 dark:text-slate-300">Ocupa una parte o toda la partición extendida. Permite tener muchas divisiones extra.</p>
-                        </div>
-                    </div>
-                    <div class="bg-indigo-50 dark:bg-indigo-900/20 border-l-4 border-indigo-500 p-3.5 rounded-r-xl text-sm text-slate-700 dark:text-slate-300">
-                        <strong>💡 Importante (Partición Activa y Arranque):</strong> Solo puede haber <strong>una partición activa</strong> en el disco (la primera que se lee al encender el PC). Para elegir qué SO arrancar si tenemos varios instalados, se usan <strong>gestores de arranque</strong> como <em>bootmgr, boot.ini, GRUB, LILO, GAC o BootMagic</em>.
-                    </div>
+                <div class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 w-full sm:w-auto justify-between sm:justify-end">
+                    <span id="topic-counter" class="font-medium">Mostrando 15 de 15 apartados</span>
+                    <button onclick="resetSearch()" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-medium transition">
+                        Ver todos
+                    </button>
                 </div>
             </div>
 
-            <!-- TEMA 5 -->
-            <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 dark:border-slate-700 space-y-6">
-                <div class="border-b border-slate-200 dark:border-slate-700 pb-4">
-                    <span class="text-xs font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400 bg-purple-50 dark:bg-purple-900/40 px-3 py-1 rounded-full">Bloque 2</span>
-                    <h3 class="text-2xl font-bold mt-2 text-slate-900 dark:text-white">Tema 5 (Continuación): El Sistema de Archivos</h3>
-                </div>
-
-                <!-- Apartado 1 -->
-                <div class="space-y-2">
-                    <h4 class="text-lg font-bold text-purple-600 dark:text-purple-400 flex items-center">
-                        <span class="w-7 h-7 rounded-lg bg-purple-100 dark:bg-purple-900/60 flex items-center justify-center mr-2 text-sm">1</span>
-                        Concepto de Sistema de Archivos (File System)
-                    </h4>
-                    <ul class="space-y-2 text-slate-700 dark:text-slate-300 pl-2">
-                        <li>• Estructura y organiza la información guardada en una unidad, controlando qué sectores están libres u ocupados.</li>
-                        <li>• Se define durante el <strong>formateo</strong> del disco.</li>
-                        <li>• <strong>Compatibilidad:</strong> Normalmente <u>no son compatibles entre sí</u> (ej. desde Windows con NTFS no puedes leer nativamente un disco Linux con EXT2, aunque Linux/UNIX sí suele poder leer FAT).</li>
-                    </ul>
-                </div>
-
-                <!-- Apartado 2 -->
-                <div class="space-y-3 pt-4 border-t border-slate-100 dark:border-slate-700/70">
-                    <h4 class="text-lg font-bold text-purple-600 dark:text-purple-400 flex items-center">
-                        <span class="w-7 h-7 rounded-lg bg-purple-100 dark:bg-purple-900/60 flex items-center justify-center mr-2 text-sm">2</span>
-                        Características, Extensiones y Atributos de Archivos
-                    </h4>
-                    <ul class="space-y-2 text-slate-700 dark:text-slate-300 pl-2">
-                        <li><strong class="text-slate-900 dark:text-white">• Longitud de nombres:</strong> En <strong>DOS</strong> máximo 8 caracteres; en <strong>Windows</strong> hasta 256 caracteres.</li>
-                        <li><strong class="text-slate-900 dark:text-white">• Mayúsculas/Minúsculas:</strong> <strong>UNIX/Linux</strong> sí diferencia entre mayúsculas y minúsculas; <strong>Windows/DOS</strong> no.</li>
-                        <li><strong class="text-slate-900 dark:text-white">• Extensiones comunes:</strong> Indican el tipo de archivo y con qué programa abrirlo:
-                            <div class="flex flex-wrap gap-1.5 mt-2 text-xs">
-                                <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-700 font-mono"><strong>.EXE / .COM</strong> (Ejecutable)</span>
-                                <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-700 font-mono"><strong>.BAT</strong> (Proceso por lotes DOS)</span>
-                                <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-700 font-mono"><strong>.DLL</strong> (Librería dinámica)</span>
-                                <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-700 font-mono"><strong>.DRV</strong> (Driver hardware)</span>
-                                <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-700 font-mono"><strong>.SCR</strong> (Salvapantallas)</span>
-                                <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-700 font-mono"><strong>.LNK</strong> (Acceso directo)</span>
-                                <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-700 font-mono"><strong>.INI</strong> (Configuración)</span>
-                                <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-700 font-mono"><strong>.CAB / .ZIP / .RAR</strong> (Comprimido)</span>
-                                <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-700 font-mono"><strong>.OBJ</strong> (Código objeto C)</span>
-                                <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-700 font-mono"><strong>.TMP</strong> (Temporal)</span>
-                            </div>
-                        </li>
-                        <li><strong class="text-slate-900 dark:text-white">• Atributos principales de los archivos:</strong>
-                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-2 text-sm">
-                                <div class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-700/50 border border-slate-200 dark:border-slate-600">
-                                    <strong class="block text-purple-600 dark:text-purple-400">Sólo lectura</strong>
-                                    Se puede leer, pero no modificar.
-                                </div>
-                                <div class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-700/50 border border-slate-200 dark:border-slate-600">
-                                    <strong class="block text-purple-600 dark:text-purple-400">Oculto</strong>
-                                    No se muestra visiblemente.
-                                </div>
-                                <div class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-700/50 border border-slate-200 dark:border-slate-600">
-                                    <strong class="block text-purple-600 dark:text-purple-400">Archivo</strong>
-                                    Indica que ha sido modificado.
-                                </div>
-                                <div class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-700/50 border border-slate-200 dark:border-slate-600">
-                                    <strong class="block text-purple-600 dark:text-purple-400">Sistema</strong>
-                                    Pertenece al SO (no al usuario).
-                                </div>
-                            </div>
-                        </li>
-                    </ul>
-                </div>
-
-                <!-- Apartado 3 -->
-                <div class="space-y-3 pt-4 border-t border-slate-100 dark:border-slate-700/70">
-                    <h4 class="text-lg font-bold text-purple-600 dark:text-purple-400 flex items-center">
-                        <span class="w-7 h-7 rounded-lg bg-purple-100 dark:bg-purple-900/60 flex items-center justify-center mr-2 text-sm">3</span>
-                        Clasificación de los Sistemas de Archivos
-                    </h4>
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                        <div class="p-4 rounded-xl bg-blue-50/60 dark:bg-blue-900/10 border border-blue-200 dark:border-blue-800/40">
-                            <h5 class="font-bold text-blue-800 dark:text-blue-300 mb-1"><i class="fa-solid fa-compact-disc mr-1.5"></i>De Disco</h5>
-                            <ul class="text-sm space-y-1 text-slate-700 dark:text-slate-300">
-                                <li><strong>Microsoft:</strong> FAT16, FAT32, NTFS (más rápido y seguro que FAT).</li>
-                                <li><strong>Linux / UNIX:</strong> ext2, ext3, ext4, UNIX S5.</li>
-                            </ul>
-                        </div>
-                        <div class="p-4 rounded-xl bg-teal-50/60 dark:bg-teal-900/10 border border-teal-200 dark:border-teal-800/40">
-                            <h5 class="font-bold text-teal-800 dark:text-teal-300 mb-1"><i class="fa-solid fa-network-wired mr-1.5"></i>De Red</h5>
-                            <ul class="text-sm space-y-1 text-slate-700 dark:text-slate-300">
-                                <li><strong>SMB:</strong> Samba.</li>
-                                <li><strong>NSS:</strong> Novell NetWare.</li>
-                            </ul>
-                        </div>
-                        <div class="p-4 rounded-xl bg-rose-50/60 dark:bg-rose-900/10 border border-rose-200 dark:border-rose-800/40">
-                            <h5 class="font-bold text-rose-800 dark:text-rose-300 mb-1"><i class="fa-solid fa-layer-group mr-1.5"></i>Propósito General</h5>
-                            <ul class="text-sm space-y-1 text-slate-700 dark:text-slate-300">
-                                <li><strong>CDFS:</strong> Para unidades CD-ROM.</li>
-                                <li><strong>SWAP:</strong> Memoria de intercambio en Linux.</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Botón CTA al final de los apuntes -->
-            <div class="text-center pt-2">
-                <button onclick="switchTab('quiz')" class="inline-flex items-center px-6 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold shadow-lg shadow-indigo-500/30 transition-all transform hover:-translate-y-0.5">
-                    <i class="fa-solid fa-play mr-2"></i> ¡Listo! Empezar el Test de 50 Preguntas
-                </button>
+            <!-- Topics Grid -->
+            <div id="topics-container" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <!-- Populated dynamically with exact content -->
             </div>
         </section>
 
-        <!-- ========================================== -->
-        <!-- SECCIÓN 2: JUEGO INTERACTIVO (50 PREGUNTAS)-->
-        <!-- ========================================== -->
-        <section id="section-quiz" class="hidden fade-in">
-            
-            <!-- Panel Superior de Estadísticas y Controles -->
-            <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 sm:p-6 shadow-sm border border-slate-200 dark:border-slate-700 mb-6">
-                <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
-                    <div>
-                        <span id="question-counter" class="text-sm font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider">Pregunta 1 de 50</span>
-                        <div class="flex items-center space-x-3 mt-1 text-sm">
-                            <span class="text-emerald-600 dark:text-emerald-400 font-semibold"><i class="fa-solid fa-check-circle mr-1"></i>Aciertos: <span id="score-correct">0</span></span>
-                            <span class="text-rose-600 dark:text-rose-400 font-semibold"><i class="fa-solid fa-times-circle mr-1"></i>Fallos: <span id="score-wrong">0</span></span>
-                            <span class="text-amber-600 dark:text-amber-400 font-semibold"><i class="fa-solid fa-fire mr-1"></i>Racha: <span id="score-streak">0</span></span>
-                        </div>
-                    </div>
-                    <div class="flex space-x-2">
-                        <button onclick="shuffleAndRestart()" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-xs sm:text-sm font-semibold transition-colors" title="Mezclar preguntas y reiniciar">
-                            <i class="fa-solid fa-shuffle mr-1"></i>Mezclar / Reiniciar
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Barra de Progreso -->
-                <div class="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-2.5 overflow-hidden">
-                    <div id="progress-bar" class="bg-indigo-600 h-2.5 rounded-full transition-all duration-300" style="width: 2%"></div>
-                </div>
-            </div>
-
-            <!-- Tarjeta de Pregunta -->
-            <div id="quiz-card" class="bg-white dark:bg-slate-800 rounded-2xl p-6 sm:p-8 shadow-md border border-slate-200 dark:border-slate-700">
-                <div class="mb-2">
-                    <span id="question-topic" class="inline-block px-2.5 py-0.5 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">Tema 4</span>
-                </div>
-                <h3 id="question-text" class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mb-6 leading-snug">
-                    Cargando pregunta...
-                </h3>
-
-                <!-- Contenedor de Opciones -->
-                <div id="options-container" class="space-y-3">
-                    <!-- Las 4 opciones se inyectan con JS -->
-                </div>
-
-                <!-- Explicación / Feedback tras responder -->
-                <div id="feedback-box" class="hidden mt-6 p-4 rounded-xl border text-sm leading-relaxed">
-                    <p id="feedback-title" class="font-bold mb-1"></p>
-                    <p id="feedback-text"></p>
-                </div>
-
-                <!-- Botones de Navegación entre preguntas -->
-                <div class="mt-8 flex items-center justify-between pt-4 border-t border-slate-100 dark:border-slate-700">
-                    <button id="btn-prev" onclick="prevQuestion()" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-sm hover:bg-slate-200 dark:hover:bg-slate-600 disabled:opacity-40 disabled:cursor-not-allowed transition-all">
-                        <i class="fa-solid fa-arrow-left mr-1.5"></i>Anterior
-                    </button>
-                    
-                    <button id="btn-next" onclick="nextQuestion()" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-md shadow-indigo-500/20 transition-all">
-                        Siguiente<i class="fa-solid fa-arrow-right ml-1.5"></i>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Pantalla Final de Resultados -->
-            <div id="results-card" class="hidden bg-white dark:bg-slate-800 rounded-2xl p-8 shadow-md border border-slate-200 dark:border-slate-700 text-center space-y-6">
-                <div class="w-20 h-20 mx-auto rounded-full bg-indigo-100 dark:bg-indigo-900/50 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-4xl">
-                    <i class="fa-solid fa-trophy"></i>
-                </div>
+        <!-- ==================== TAB 2: MODO EXAMEN ==================== -->
+        <section id="view-quiz" class="hidden space-y-6">
+            <!-- Quiz Header / Controls -->
+            <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                    <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">¡Has completado las 50 preguntas!</h3>
-                    <p id="result-message" class="text-slate-600 dark:text-slate-300 mt-2">Aquí tienes tu resumen de estudio:</p>
+                    <h2 class="text-lg font-bold text-slate-900 dark:text-white">Simulacro Tipo Examen · Unidad 2</h2>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+                        Preguntas tipo test con <strong>5 opciones (A, B, C, D, E)</strong> basadas exactamente en tus 15 apartados.
+                    </p>
                 </div>
-                <div class="grid grid-cols-3 gap-4 max-w-md mx-auto">
-                    <div class="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-800">
-                        <span id="final-correct" class="block text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">0</span>
-                        <span class="text-xs font-semibold text-emerald-700 dark:text-emerald-300">Aciertos</span>
-                    </div>
-                    <div class="p-4 rounded-xl bg-rose-50 dark:bg-rose-900/20 border border-rose-200 dark:border-rose-800">
-                        <span id="final-wrong" class="block text-2xl font-extrabold text-rose-600 dark:text-rose-400">0</span>
-                        <span class="text-xs font-semibold text-rose-700 dark:text-rose-300">Fallos</span>
-                    </div>
-                    <div class="p-4 rounded-xl bg-indigo-50 dark:bg-indigo-900/20 border border-indigo-200 dark:border-indigo-800">
-                        <span id="final-grade" class="block text-2xl font-extrabold text-indigo-600 dark:text-indigo-400">0.0</span>
-                        <span class="text-xs font-semibold text-indigo-700 dark:text-indigo-300">Nota / 10</span>
-                    </div>
-                </div>
-                <div class="pt-4 flex flex-wrap justify-center gap-3">
-                    <button onclick="retryWrongOnly()" id="btn-retry-wrong" class="px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm shadow-md transition-all">
-                        <i class="fa-solid fa-rotate-right mr-1.5"></i>Repasar solo los fallos
-                    </button>
-                    <button onclick="shuffleAndRestart()" class="px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md transition-all">
-                        <i class="fa-solid fa-shuffle mr-1.5"></i>Volver a hacer las 50 mezcladas
+                <div class="flex flex-wrap items-center gap-2">
+                    <select id="quiz-length" onchange="startNewQuiz()" class="px-3 py-2 text-xs sm:text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-medium text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <option value="10">10 preguntas</option>
+                        <option value="15" selected>15 preguntas (1 por tema)</option>
+                        <option value="25">25 preguntas (Examen completo)</option>
+                    </select>
+                    <button onclick="startNewQuiz()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition">
+                        🔄 Nuevo Test
                     </button>
                 </div>
             </div>
 
+            <!-- Score Banner (Hidden until submitted) -->
+            <div id="quiz-results-banner" class="hidden p-5 rounded-2xl border shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <span id="score-badge" class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-2"></span>
+                        <h3 id="score-title" class="text-xl font-extrabold"></h3>
+                        <p id="score-subtitle" class="text-sm opacity-90 mt-1"></p>
+                    </div>
+                    <div class="text-left sm:text-right">
+                        <div id="score-grade" class="text-3xl font-black"></div>
+                        <p class="text-xs opacity-75">Nota sobre 10</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Questions List -->
+            <div id="quiz-questions-container" class="space-y-5">
+                <!-- Populated dynamically -->
+            </div>
+
+            <!-- Submit Quiz Footer -->
+            <div id="quiz-footer" class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3">
+                <p id="answered-progress" class="text-sm font-medium text-slate-600 dark:text-slate-300">
+                    Respondidas: 0 / 15
+                </p>
+                <div class="flex gap-3 w-full sm:w-auto">
+                    <button id="btn-submit-quiz" onclick="submitQuiz()" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm transition">
+                        ✅ Corregir Examen
+                    </button>
+                    <button id="btn-retry-quiz" onclick="startNewQuiz()" class="hidden w-full sm:w-auto px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-sm transition">
+                        🔁 Repetir con nuevas preguntas
+                    </button>
+                </div>
+            </div>
         </section>
 
     </main>
 
-    <!-- Pie de página -->
-    <footer class="border-t border-slate-200 dark:border-slate-800 py-4 text-center text-xs text-slate-500 dark:text-slate-400">
-        Guía interactiva de Sistemas Operativos (Temas 4 y 5) • ¡Mucha suerte en el examen!
-    </footer>
+    <!-- Custom Notification Toast (No alert()) -->
+    <div id="toast-msg" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-slate-900 dark:bg-slate-800 text-white px-4 py-3 rounded-xl shadow-lg border border-slate-700 text-sm font-medium transition-all"></div>
 
-    <!-- Lógica JavaScript -->
     <script>
         // ==========================================
-        // 1. GESTIÓN DE TEMA (OSCURO / CLARO)
+        // 1. EXACT CONTENT FROM THE 15 SECTIONS
         // ==========================================
-        function initTheme() {
-            const savedTheme = localStorage.getItem('som-theme');
-            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-            if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
-                document.documentElement.classList.add('dark');
-                updateThemeIcon(true);
-            } else {
-                document.documentElement.classList.remove('dark');
-                updateThemeIcon(false);
-            }
-        }
-
-        function toggleTheme() {
-            const isDark = document.documentElement.classList.toggle('dark');
-            localStorage.setItem('som-theme', isDark ? 'dark' : 'light');
-            updateThemeIcon(isDark);
-        }
-
-        function updateThemeIcon(isDark) {
-            const icon = document.getElementById('theme-icon');
-            if (isDark) {
-                icon.classList.remove('fa-moon');
-                icon.classList.add('fa-sun');
-            } else {
-                icon.classList.remove('fa-sun');
-                icon.classList.add('fa-moon');
-            }
-        }
-
-        // ==========================================
-        // 2. NAVEGACIÓN ENTRE APUNTES Y TEST
-        // ==========================================
-        function switchTab(tab) {
-            const notesSection = document.getElementById('section-notes');
-            const quizSection = document.getElementById('section-quiz');
-            const btnNotes = document.getElementById('btn-tab-notes');
-            const btnQuiz = document.getElementById('btn-tab-quiz');
-
-            const activeClasses = ['bg-white', 'dark:bg-slate-600', 'text-indigo-600', 'dark:text-indigo-300', 'shadow-sm'];
-            const inactiveClasses = ['text-slate-600', 'dark:text-slate-300', 'hover:text-slate-900', 'dark:hover:text-white'];
-
-            if (tab === 'notes') {
-                notesSection.classList.remove('hidden');
-                quizSection.classList.add('hidden');
-                btnNotes.classList.add(...activeClasses);
-                btnNotes.classList.remove(...inactiveClasses);
-                btnQuiz.classList.remove(...activeClasses);
-                btnQuiz.classList.add(...inactiveClasses);
-            } else {
-                notesSection.classList.add('hidden');
-                quizSection.classList.remove('hidden');
-                btnQuiz.classList.add(...activeClasses);
-                btnQuiz.classList.remove(...inactiveClasses);
-                btnNotes.classList.remove(...activeClasses);
-                btnNotes.classList.add(...inactiveClasses);
-            }
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        // ==========================================
-        // 3. BANCO DE 50 PREGUNTAS TIPO TEST
-        // ==========================================
-        const allQuestions = [
-            // --- TEMA 4: UNIDADES DE ALMACENAMIENTO ---
+        const studyTopics = [
             {
-                topic: "Tema 4 • Unidades de almacenamiento",
-                q: "¿Qué es una unidad física de almacenamiento?",
-                options: [
-                    "La representación virtual que hace el sistema operativo de un disco.",
-                    "El dispositivo hardware real utilizado para guardar información y programas.",
-                    "Una carpeta dentro del directorio raíz de Windows.",
-                    "El conjunto de clústeres asignados a un archivo."
-                ],
-                answer: 1,
-                explanation: "La unidad física es el componente hardware tangible (HDD, CD-ROM, disquetera), mientras que la lógica es la representación que hace el SO."
+                num: 1,
+                title: "1. Conceptos importantes",
+                badge: "Base",
+                items: [
+                    "<strong>Servicio de red:</strong> app o recurso de red (Gmail, impresora en red, Skype).",
+                    "<strong>Nodo / Host / Máquina / Dispositivo:</strong> cualquier equipo conectado a la red.",
+                    "<strong>Servidor:</strong> da un servicio; <strong>Cliente:</strong> accede y lo usa.",
+                    "<strong>Red cliente-servidor:</strong> servidor(es) atendiendo a varios clientes.",
+                    "<strong>Red entre iguales (P2P):</strong> todos actúan como clientes sin servidor central."
+                ]
             },
             {
-                topic: "Tema 4 • Unidades de almacenamiento",
-                q: "¿Cómo se define el término 'unidad lógica'?",
-                options: [
-                    "La placa electrónica que controla el motor del disco duro.",
-                    "El cable que conecta el disco duro con la placa base.",
-                    "La representación que el sistema operativo hace de cada unidad física.",
-                    "El primer sector físico grabado de fábrica en un plato."
-                ],
-                answer: 2,
-                explanation: "El SO asigna letras o puntos de montaje (unidades lógicas) para representar y trabajar con las unidades físicas."
+                num: 2,
+                title: "2. Razones para implementar una LAN",
+                badge: "Ventajas",
+                items: [
+                    "<strong>1. Compartir info y trabajar de forma colectiva</strong> (carpetas compartidas).",
+                    "<strong>2. Compartir hardware</strong> (impresoras en red → ahorro económico).",
+                    "<strong>3. Mejorar la seguridad</strong> (antivirus corporativos, <em>firewall</em> de hardware o software)."
+                ]
             },
             {
-                topic: "Tema 4 • Unidades de almacenamiento",
-                q: "En sistemas Windows/DOS, ¿a qué dispositivos se reservan tradicionalmente las letras A: y B:?",
-                options: [
-                    "A los dos primeros discos duros internos.",
-                    "A las unidades de CD-ROM y DVD.",
-                    "A la primera y segunda unidad de disquete (FDD).",
-                    "A las memorias USB y tarjetas SD."
-                ],
-                answer: 2,
-                explanation: "Por tradición histórica, A: y B: se reservan para las disqueteras (Floppy Disk Drives)."
+                num: 3,
+                title: "3. Topología de red",
+                badge: "Física/Lógica",
+                items: [
+                    "<strong>1. Bus:</strong> cable troncal común. Problemas: si se rompe cae toda la red, hay que turnarse para usar el bus y si no se respeta hay colisiones.",
+                    "<strong>2. Estrella:</strong> todos conectados a un nodo central (<em>switch</em>). Si falla el enlace de un equipo, solo falla ese.",
+                    "<strong>3. Anillo:</strong> conectados en círculo cerrado.",
+                    "<strong>4. Malla:</strong> interconexión múltiple / unión de enlaces hacia red troncal (ej. fibra óptica)."
+                ]
             },
             {
-                topic: "Tema 4 • Unidades de almacenamiento",
-                q: "¿Qué letra se asigna habitualmente a la primera unidad de disco duro en Windows?",
-                options: ["A:", "B:", "C:", "E:"],
-                answer: 2,
-                explanation: "La letra C: corresponde a la primera unidad de disco duro (donde suele instalarse el SO)."
+                num: 4,
+                title: "4. Concepto de capa o nivel",
+                badge: "Arquitectura",
+                items: [
+                    "<strong>Protocolo:</strong> reglas para que los dispositivos se comuniquen.",
+                    "<strong>Capa/nivel:</strong> divide la comunicación en tareas (niveles 1 a 7); cada capa da servicio a la superior y usa la inferior."
+                ]
             },
             {
-                topic: "Tema 4 • Unidades de almacenamiento",
-                q: "Si un ordenador solo tiene un disco duro con una única partición y una unidad de CD-ROM, ¿qué letra recibirá el CD-ROM?",
-                options: ["B:", "C:", "D:", "E:"],
-                answer: 2,
-                explanation: "En ausencia de un segundo disco duro o segunda partición, la letra D: se asigna a la primera unidad de CD-ROM."
-            },
-
-            // --- TEMA 4: ESTRUCTURA FÍSICA Y LÓGICA ---
-            {
-                topic: "Tema 4 • Estructura del disco",
-                q: "¿Qué tipo de almacenamiento es un disco duro (HDD)?",
-                options: [
-                    "Óptico y volátil.",
-                    "Electromecánico y no volátil.",
-                    "Electrónico y volátil.",
-                    "Magnético y exclusivamente de solo lectura."
-                ],
-                answer: 1,
-                explanation: "Un disco duro (HDD) es un soporte electromecánico (tiene platos giratorios y cabezales móviles) y no volátil (conserva los datos sin corriente)."
+                num: 5,
+                title: "5. Servicios de OSI",
+                badge: "Comunicación",
+                items: [
+                    "<strong>Orientado a conexión:</strong> abre conexión, envía ordenado y cierra (como una llamada telefónica).",
+                    "<strong>Sin conexión:</strong> divide en paquetes numerados que van por distintas rutas y se reordenan en destino (como correo postal / Internet)."
+                ]
             },
             {
-                topic: "Tema 4 • Estructura física",
-                q: "¿Cuándo queda definida la estructura física de un disco duro?",
-                options: [
-                    "Cuando el usuario formatea el disco.",
-                    "Al instalar el sistema operativo.",
-                    "En el proceso de fabricación del disco.",
-                    "Al crear una partición primaria."
-                ],
-                answer: 2,
-                explanation: "La estructura física (platos, caras, pistas, sectores) viene determinada de fábrica; la lógica se crea al formatear."
+                num: 6,
+                title: "6. Los siete niveles de OSI (ISO)",
+                badge: "Modelo OSI",
+                items: [
+                    "<strong>1. Físico:</strong> cables, conectores, señales, voltajes (<strong>bits</strong>).",
+                    "<strong>2. Enlace de datos:</strong> comunicación sin errores, quita duplicados, ajusta velocidad (<strong>tramas</strong>).",
+                    "<strong>3. Red:</strong> busca la mejor ruta según saltos y congestión (<strong>paquetes</strong>).",
+                    "<strong>4. Transporte:</strong> asegura la entrega y pide retransmisión si falta algo.",
+                    "<strong>5. Sesión:</strong> gestiona y sincroniza la sesión (velocidad, relojes).",
+                    "<strong>6. Presentación:</strong> formato de datos (ASCII, compresión, cifrado).",
+                    "<strong>7. Aplicación:</strong> interfaz directa con el usuario."
+                ]
             },
             {
-                topic: "Tema 4 • Estructura física",
-                q: "¿Qué son las 'caras' (heads) de un disco duro?",
-                options: [
-                    "Cada una de las divisiones de una pista.",
-                    "Cada uno de los dos lados de un plato.",
-                    "Los círculos concéntricos grabados en el disco.",
-                    "Las particiones primarias del disco."
-                ],
-                answer: 1,
-                explanation: "Cada plato circular de un disco duro tiene dos superficies o lados utilizables, llamados caras."
+                num: 7,
+                title: "7. Direccionamiento IPv4",
+                badge: "Examen",
+                items: [
+                    "<strong>32 bits</strong> en <strong>4 bytes</strong> (octetos) de <code class='px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono text-xs'>0</code> a <code class='px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono text-xs'>255</code> (ej. <code class='px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono text-xs'>192.168.1.1</code>).",
+                    "<strong>Clase A (<code class='font-mono text-xs'>0</code>–<code class='font-mono text-xs'>127</code>):</strong> máscara <code class='font-mono text-xs'>255.0.0.0</code> | redes: 2<sup>7</sup> - 2 | hosts: 2<sup>24</sup> - 2 (redes muy grandes).",
+                    "<strong>Clase B (<code class='font-mono text-xs'>128</code>–<code class='font-mono text-xs'>191</code>):</strong> máscara <code class='font-mono text-xs'>255.255.0.0</code> | redes: 2<sup>14</sup> | hosts: 2<sup>16</sup> - 2 (empresas medianas).",
+                    "<strong>Clase C (<code class='font-mono text-xs'>192</code>–<code class='font-mono text-xs'>223</code>):</strong> máscara <code class='font-mono text-xs'>255.255.255.0</code> | redes: 2<sup>21</sup> | hosts: 2<sup>8</sup> - 2 (LAN / oficina)."
+                ]
             },
             {
-                topic: "Tema 4 • Estructura física",
-                q: "¿Cómo se denominan los círculos concéntricos en los que se divide cada cara de un plato?",
-                options: ["Sectores", "Clústeres", "Pistas (tracks)", "Cilindros"],
-                answer: 2,
-                explanation: "Cada cara se divide en anillos o círculos concéntricos llamados pistas (tracks), cuyo número determina la capacidad."
+                num: 8,
+                title: "8. Direcciones IP públicas vs. privadas",
+                badge: "IPs",
+                items: [
+                    "<strong>IP pública:</strong> la asigna el operador (<strong>ISP</strong>) para navegar por Internet (no la modificas tú).",
+                    "<strong>IP privada:</strong> para redes locales (LAN/intranet), estándar IEEE y modificable:",
+                    "• <strong>Clase A:</strong> <code class='font-mono text-xs'>10.0.0.0</code> – <code class='font-mono text-xs'>10.255.255.255</code>",
+                    "• <strong>Clase B:</strong> <code class='font-mono text-xs'>172.16.0.0</code> – <code class='font-mono text-xs'>172.31.255.255</code>",
+                    "• <strong>Clase C:</strong> <code class='font-mono text-xs'>192.168.0.0</code> – <code class='font-mono text-xs'>192.168.255.255</code>"
+                ]
             },
             {
-                topic: "Tema 4 • Estructura física",
-                q: "¿Qué es un 'cilindro' en la estructura física de un disco duro?",
-                options: [
-                    "El eje central sobre el que giran los platos.",
-                    "El conjunto de pistas con el mismo número dentro de cada cara de los platos.",
-                    "La agrupación mínima de sectores que lee el sistema operativo.",
-                    "El brazo mecánico que sujeta las cabezas de lectura."
-                ],
-                answer: 1,
-                explanation: "Un cilindro agrupa verticalmente todas las pistas situadas en la misma posición (mismo número) en todos los platos del disco."
+                num: 9,
+                title: "9. Direcciones IP fijas vs. IP dinámicas",
+                badge: "DHCP",
+                items: [
+                    "<strong>IP pública:</strong> por defecto dinámica; si quieres fija (para ofrecer un servicio), la pides al ISP pagando un extra.",
+                    "<strong>IP privada:</strong> puedes ponerla <strong>fija</strong> a mano o <strong>dinámica</strong> (la asigna el router automáticamente por <strong>DHCP</strong>)."
+                ]
             },
             {
-                topic: "Tema 4 • Estructura física",
-                q: "¿Qué es un 'sector' en un disco duro?",
-                options: [
-                    "Cada una de las divisiones en las que se fragmenta una pista.",
-                    "El conjunto de todos los platos del disco.",
-                    "La carpeta principal del sistema operativo.",
-                    "Una partición lógica dentro de una extendida."
-                ],
-                answer: 0,
-                explanation: "Las pistas circulares se dividen radialmente en pequeños arcos llamados sectores."
+                num: 10,
+                title: "10. Máscara de subred",
+                badge: "Subred",
+                items: [
+                    "Tiene <strong>32 bits</strong> y separa la parte de <strong>red</strong> (<code class='font-mono text-xs'>1</code> / <code class='font-mono text-xs'>255</code>) de la parte de <strong>host</strong> (<code class='font-mono text-xs'>0</code>)."
+                ]
             },
             {
-                topic: "Tema 4 • Estructura física",
-                q: "¿Cómo se llama la pieza mecánica que mueve todas las cabezas de lectura/escritura a la vez sobre los platos?",
-                options: ["Eje", "Clúster", "Peine", "Bootmgr"],
-                answer: 2,
-                explanation: "El peine es el conjunto de brazos que sostiene y desplaza simultáneamente las cabezas de lectura/escritura."
+                num: 11,
+                title: "11. Regla para crear LAN (y problemas resueltos)",
+                badge: "Práctica",
+                items: [
+                    "<strong>Regla:</strong> 1) <strong>Mismo número de red</strong> y 2) <strong>Distinto número de host</strong>.",
+                    "<strong>Problema 1 (router <code class='font-mono text-xs'>172.16.0.1</code>, másc. <code class='font-mono text-xs'>255.255.0.0</code>, DNS <code class='font-mono text-xs'>8.8.8.8</code>):</strong> fija red <code class='font-mono text-xs'>172.16</code> y cambia host → PCs de <code class='font-mono text-xs'>172.16.0.2</code> a <code class='font-mono text-xs'>172.16.0.6</code>.",
+                    "<strong>Problema 2 (router <code class='font-mono text-xs'>10.0.0.1</code>, másc. <code class='font-mono text-xs'>255.0.0.0</code>, pública <code class='font-mono text-xs'>2.23.35.255</code>):</strong> pública no se toca; fija <code class='font-mono text-xs'>10</code> y cambia host → PCs de <code class='font-mono text-xs'>10.0.0.2</code> a <code class='font-mono text-xs'>10.0.0.6</code>."
+                ]
             },
             {
-                topic: "Tema 4 • Estructura lógica",
-                q: "¿Cómo y cuándo se crea la estructura lógica de un disco?",
-                options: [
-                    "En la fábrica antes de venderlo.",
-                    "Cuando el usuario da formato (formatea) al disco.",
-                    "Cada vez que se reinicia el ordenador.",
-                    "Al conectar el cable de alimentación."
-                ],
-                answer: 1,
-                explanation: "Al formatear una partición se crea la estructura lógica (sector de arranque, FAT/tabla, directorio raíz y zona de datos)."
+                num: 12,
+                title: "12. Principales comandos de red (CMD)",
+                badge: "Examen",
+                items: [
+                    "<strong>1. <code class='font-mono text-xs'>ping</code>:</strong> comprueba si un destino responde.",
+                    "<strong>2. <code class='font-mono text-xs'>ipconfig</code> / <code class='font-mono text-xs'>ipconfig /all</code>:</strong> muestra la configuración IP de la tarjeta (completa con <code class='font-mono text-xs'>/all</code>).",
+                    "<strong>3. <code class='font-mono text-xs'>tracert</code>:</strong> muestra los saltos (<em>routers</em>) hasta el destino.",
+                    "<strong>4. <code class='font-mono text-xs'>netstat</code>:</strong> muestra conexiones abiertas.",
+                    "<strong>Si me quedo sin Internet:</strong> 1) apagar/encender router → 2) <code class='font-mono text-xs'>ipconfig</code> para ver IP del router → 3) <code class='font-mono text-xs'>ping</code> al router y DNS → 4) comprobar DNS / salida exterior."
+                ]
             },
             {
-                topic: "Tema 4 • Estructura lógica",
-                q: "¿Qué es un 'clúster' o unidad de asignación?",
-                options: [
-                    "Un conjunto contiguo de sectores que forma la unidad mínima de almacenamiento que se lee o escribe.",
-                    "El primer sector físico del disco donde está la BIOS.",
-                    "Un tipo de partición exclusiva de Linux.",
-                    "Un cable de datos de alta velocidad."
-                ],
-                answer: 0,
-                explanation: "El SO no lee sectores sueltos sino agrupaciones contiguas de sectores llamadas clústeres, cuyo tamaño depende del sistema de archivos."
+                num: 13,
+                title: "13. Principales protocolos de red (y puertos)",
+                badge: "Protocolos",
+                items: [
+                    "<strong>IP:</strong> nivel 3, sin conexión, encamina <strong>datagramas</strong> con IP origen, destino y secuencia.",
+                    "<strong>TCP:</strong> nivel 4, garantiza entrega con temporizadores y retransmisiones.",
+                    "<strong>UDP:</strong> nivel 4, sin garantía de entrega, prioriza <strong>velocidad</strong> (juegos en red).",
+                    "<strong>ICMP:</strong> nivel 3, supervisión; <em>Host de destino inalcanzable</em> y <em>Tiempo excedido</em> (TTL = <code class='font-mono text-xs'>0</code>).",
+                    "<strong>ARP:</strong> averigua la <strong>MAC</strong> (48 bits / 12 hex) a partir de una IP enviando un <strong>broadcast</strong>; el dueño responde con su MAC.",
+                    "<strong>Puerto (Socket):</strong> canal definido por protocolo + <strong>IP destino + puerto</strong>. Puertos: <strong>HTTP = 80</strong>, <strong>HTTPS = 443</strong>, <strong>FTP = 21</strong>."
+                ]
             },
             {
-                topic: "Tema 4 • Estructura lógica",
-                q: "¿De qué depende el tamaño de un clúster?",
-                options: [
-                    "De la velocidad de rotación del disco en RPM.",
-                    "Del sistema de archivos utilizado al formatear.",
-                    "De la cantidad de memoria RAM del equipo.",
-                    "Del número de cabezas lectoras del peine."
-                ],
-                answer: 1,
-                explanation: "Cada sistema de archivos (FAT16, FAT32, NTFS, EXT4) define el tamaño de clúster al formatear."
+                num: 14,
+                title: "14. Protocolos de acceso al medio",
+                badge: "Examen",
+                items: [
+                    "<strong>1. CSMA/CD:</strong> escucha antes de transmitir y mientras transmite; si hay colisión, para y espera un tiempo aleatorio (<strong>no evita colisiones</strong>, las detecta).",
+                    "<strong>2. CSMA/CA:</strong> para <strong>Wi-Fi</strong>; comprueba canal libre y espera un tiempo aleatorio antes de transmitir para evitar colisiones."
+                ]
             },
             {
-                topic: "Tema 4 • Estructura lógica",
-                q: "¿Dónde está situado el sector de arranque (Boot) de un disco?",
-                options: [
-                    "En el último sector de la última pista.",
-                    "En el primer sector del disco (sector 0).",
-                    "Justo después del área de datos de usuario.",
-                    "En la memoria caché del procesador."
-                ],
-                answer: 1,
-                explanation: "El sector de arranque (boot) ocupa siempre el primer sector (sector 0)."
-            },
-            {
-                topic: "Tema 4 • Estructura lógica",
-                q: "¿Qué dos elementos fundamentales contiene el sector de arranque (Boot)?",
-                options: [
-                    "Los archivos del usuario y las librerías DLL.",
-                    "El programa cargador del SO en memoria y la tabla BPB (Bios Parameter Block).",
-                    "La papelera de reciclaje y los archivos temporales.",
-                    "El navegador web y el gestor de ventanas."
-                ],
-                answer: 1,
-                explanation: "Contiene el código para cargar el SO y la tabla BPB con los parámetros físicos del disco."
-            },
-            {
-                topic: "Tema 4 • Estructura lógica",
-                q: "¿Qué función cumple la Tabla de Asignación de Archivos (FAT)?",
-                options: [
-                    "Comprimir los archivos para que ocupen menos espacio.",
-                    "Actuar como un índice que indica al SO en qué clústeres está grabado cada archivo.",
-                    "Encriptar las contraseñas de los usuarios.",
-                    "Controlar la temperatura del disco duro."
-                ],
-                answer: 1,
-                explanation: "La FAT es el índice del disco: tiene tantas filas como clústeres y señala dónde empieza y continúa cada archivo."
-            },
-            {
-                topic: "Tema 4 • Estructura lógica",
-                q: "¿Qué característica tiene el 'Directorio raíz' en la estructura lógica?",
-                options: [
-                    "Es de tamaño variable y se sitúa al final del disco.",
-                    "Es de tamaño fijo, se sitúa tras la FAT y guarda nombres, extensiones, tamaños y fechas.",
-                    "Solo existe en sistemas operativos Linux, nunca en Windows.",
-                    "Almacena únicamente el código binario del cargador de arranque."
-                ],
-                answer: 1,
-                explanation: "El directorio raíz (C:\ en Windows o / en Linux) tiene tamaño fijo, va detrás de la FAT y contiene los metadatos de los archivos."
-            },
-            {
-                topic: "Tema 4 • Estructura lógica",
-                q: "¿Cuál es la zona de mayor tamaño dentro de la estructura lógica de un disco?",
-                options: [
-                    "El sector de arranque.",
-                    "La tabla FAT.",
-                    "El directorio raíz.",
-                    "El área de datos de usuario."
-                ],
-                answer: 3,
-                explanation: "El área de datos ocupa la inmensa mayoría del disco, ya que almacena el contenido real de archivos y subcarpetas."
-            },
-
-            // --- TEMA 4: PARTICIONES DE DISCO ---
-            {
-                topic: "Tema 4 • Particiones",
-                q: "¿Por qué es necesario particionar un disco duro?",
-                options: [
-                    "Para que los platos giren más rápido.",
-                    "Para dividir el disco en partes y asignarle tamaño y estructura para que el SO pueda trabajar con él.",
-                    "Para evitar que entren virus por Internet.",
-                    "Para convertir un disco HDD en un SSD."
-                ],
-                answer: 1,
-                explanation: "El particionado divide el espacio físico e indica al SO qué tamaño y estructura utilizar."
-            },
-            {
-                topic: "Tema 4 • Particiones",
-                q: "¿Cuántas particiones PRIMARIAS puede haber como máximo en un mismo disco duro?",
-                options: ["1", "2", "4", "Ilimitadas"],
-                answer: 2,
-                explanation: "En el esquema tradicional de particionado solo pueden existir hasta cuatro particiones primarias por disco."
-            },
-            {
-                topic: "Tema 4 • Particiones",
-                q: "¿En qué tipo de partición se instala habitualmente el Sistema Operativo?",
-                options: [
-                    "En una partición extendida.",
-                    "En una partición primaria.",
-                    "En el sector 0 sin particionar.",
-                    "En una unidad de red SMB."
-                ],
-                answer: 1,
-                explanation: "Los sistemas operativos se instalan normalmente en particiones primarias."
-            },
-            {
-                topic: "Tema 4 • Particiones",
-                q: "¿Cuál es la función exclusiva de una partición EXTENDIDA?",
-                options: [
-                    "Arrancar directamente Windows 11.",
-                    "Servir de contenedor para alojar particiones lógicas en su interior.",
-                    "Aumentar la memoria RAM virtual del sistema.",
-                    "Hacer copias de seguridad automáticas en la nube."
-                ],
-                answer: 1,
-                explanation: "La partición extendida se creó para superar el límite de 4 particiones, permitiendo crear particiones lógicas dentro de ella."
-            },
-            {
-                topic: "Tema 4 • Particiones",
-                q: "¿Cuántas particiones EXTENDIDAS pueden existir como máximo en un disco?",
-                options: ["Ninguna", "Solo una", "Hasta cuatro", "Tantas como letras del abecedario"],
-                answer: 1,
-                explanation: "Solo puede existir una partición extendida por disco (ocupando el lugar de una de las 4 primarias)."
-            },
-            {
-                topic: "Tema 4 • Particiones",
-                q: "¿Dónde se crea una partición LÓGICA?",
-                options: [
-                    "Fuera de cualquier partición, en el sector de arranque.",
-                    "Dentro de una partición extendida, ocupando una parte o la totalidad de la misma.",
-                    "Dentro de la memoria caché de la CPU.",
-                    "Exclusivamente en discos CD-ROM."
-                ],
-                answer: 1,
-                explanation: "Las particiones lógicas siempre residen dentro del espacio de una partición extendida."
-            },
-            {
-                topic: "Tema 4 • Particiones y Arranque",
-                q: "¿Cuántas particiones ACTIVAS puede tener un disco duro al mismo tiempo?",
-                options: ["Todas las primarias", "Dos", "Solamente una", "Ninguna"],
-                answer: 2,
-                explanation: "Independientemente de cuántas particiones tenga el disco, solo una puede estar marcada como activa."
-            },
-            {
-                topic: "Tema 4 • Particiones y Arranque",
-                q: "¿Qué ocurre en la 'partición activa' cuando se enciende el ordenador?",
-                options: [
-                    "Se formatea automáticamente para liberar espacio.",
-                    "Es la partición que se lee en primer lugar para iniciar el Sistema Operativo.",
-                    "Se oculta para proteger los datos del usuario.",
-                    "Se desactiva para ahorrar batería."
-                ],
-                answer: 1,
-                explanation: "La partición activa indica al firmware/arranque dónde buscar el sistema operativo para iniciarlo."
-            },
-            {
-                topic: "Tema 4 • Particiones y Arranque",
-                q: "¿Qué herramientas se utilizan para elegir entre distintos Sistemas Operativos instalados en diferentes particiones?",
-                options: [
-                    "Desfragmentadores de disco.",
-                    "Gestores de arranque (como bootmgr, boot.ini, GRUB, LILO, BootMagic).",
-                    "Compresores de archivos (ZIP, RAR).",
-                    "Controladores de impresora (DRV)."
-                ],
-                answer: 1,
-                explanation: "Los gestores de arranque permiten seleccionar qué SO o partición activa iniciar al encender el equipo."
-            },
-
-            // --- TEMA 5: SISTEMAS DE ARCHIVOS ---
-            {
-                topic: "Tema 5 • Sistema de archivos",
-                q: "¿Cuál es la responsabilidad principal de un Sistema de Archivos (File System)?",
-                options: [
-                    "Diseñar la interfaz gráfica de ventanas del escritorio.",
-                    "Estructurar la información en la unidad y controlar qué sectores están libres u ocupados.",
-                    "Gestionar la conexión Wi-Fi y Bluetooth.",
-                    "Controlar el ventilador del procesador."
-                ],
-                answer: 1,
-                explanation: "El File System organiza los archivos en la unidad y lleva el registro de sectores libres y ocupados."
-            },
-            {
-                topic: "Tema 5 • Sistema de archivos",
-                q: "¿Son compatibles entre sí todos los sistemas de archivos (por ejemplo, NTFS y EXT2)?",
-                options: [
-                    "Sí, cualquier sistema operativo lee y escribe en todos los formatos de forma nativa.",
-                    "No, normalmente no son compatibles entre sí (desde NTFS no ves EXT2, aunque UNIX/Linux suele poder leer FAT).",
-                    "Sí, porque todos usan exactamente la misma tabla FAT16.",
-                    "Solo son compatibles si el disco es menor de 10 GB."
-                ],
-                answer: 1,
-                explanation: "Cada SO usa su propio sistema de archivos y no suelen ser compatibles nativamente entre sí (Windows no lee EXT2/3/4 sin software extra)."
-            },
-            {
-                topic: "Tema 5 • Sistema de archivos",
-                q: "¿En qué momento se determina el sistema de archivos que tendrá una partición?",
-                options: [
-                    "Al comprar el disco en la tienda.",
-                    "Durante el formateo de la unidad o partición.",
-                    "Al crear una carpeta nueva en el escritorio.",
-                    "Al instalar un antivirus."
-                ],
-                answer: 1,
-                explanation: "Al dar formato (formatear) elegimos el File System (NTFS, FAT32, ext4, etc.)."
-            },
-
-            // --- TEMA 5: ARCHIVOS, NOMBRES, EXTENSIONES Y ATRIBUTOS ---
-            {
-                topic: "Tema 5 • Características de archivos",
-                q: "¿Cuál era la longitud máxima del nombre de un archivo en el antiguo sistema operativo DOS?",
-                options: ["256 caracteres", "8 caracteres", "64 caracteres", "1024 caracteres"],
-                answer: 1,
-                explanation: "En DOS los nombres estaban limitados a un máximo de 8 caracteres (más 3 de extensión)."
-            },
-            {
-                topic: "Tema 5 • Características de archivos",
-                q: "¿Cuántos caracteres permite Windows en los nombres de archivo?",
-                options: ["Hasta 8 caracteres", "Hasta 32 caracteres", "Hasta 256 caracteres", "Hasta 16 caracteres"],
-                answer: 2,
-                explanation: "Windows amplió el límite permitiendo nombres largos de hasta 256 caracteres."
-            },
-            {
-                topic: "Tema 5 • Características de archivos",
-                q: "¿Qué sistemas operativos diferencian entre mayúsculas y minúsculas en los nombres de archivo?",
-                options: [
-                    "MS-DOS y Windows 95.",
-                    "UNIX y Linux.",
-                    "Ningún sistema operativo diferencia mayúsculas de minúsculas.",
-                    "Todos los sistemas operativos por igual."
-                ],
-                answer: 1,
-                explanation: "En UNIX/Linux 'Archivo.txt' y 'archivo.txt' son ficheros distintos; en Windows/DOS se tratan como el mismo."
-            },
-            {
-                topic: "Tema 5 • Extensiones de archivos",
-                q: "¿Para qué sirven las extensiones de los archivos (como .TXT, .DOC, .EXE)?",
-                options: [
-                    "Para aumentar el tamaño del archivo en disco.",
-                    "Para identificar rápidamente el tipo de archivo y asociarlo a una aplicación.",
-                    "Para proteger el archivo con contraseña.",
-                    "Para ocultar el archivo del directorio raíz."
-                ],
-                answer: 1,
-                explanation: "La extensión indica el formato del contenido y qué programa debe abrirlo o ejecutarlo."
-            },
-            {
-                topic: "Tema 5 • Extensiones de archivos",
-                q: "¿Qué tipo de archivo identifican las extensiones .EXE y .COM?",
-                options: [
-                    "Archivos de imagen comprimida.",
-                    "Archivos binarios ejecutables.",
-                    "Documentos de texto sin formato.",
-                    "Archivos de audio digital."
-                ],
-                answer: 1,
-                explanation: "Tanto .EXE como .COM corresponden a programas binarios ejecutables."
-            },
-            {
-                topic: "Tema 5 • Extensiones de archivos",
-                q: "¿Qué es un archivo con extensión .DLL?",
-                options: [
-                    "Un salvapantallas de Windows.",
-                    "Una biblioteca de carga dinámica (librería).",
-                    "Un archivo de proceso por lotes para DOS.",
-                    "Una hoja de cálculo de Excel."
-                ],
-                answer: 1,
-                explanation: "DLL significa Dynamic Link Library (biblioteca de carga dinámica) usada por los programas."
-            },
-            {
-                topic: "Tema 5 • Extensiones de archivos",
-                q: "¿A qué corresponde la extensión .BAT?",
-                options: [
-                    "Archivo de proceso por lotes para DOS.",
-                    "Controlador de batería del portátil.",
-                    "Imagen de mapa de bits.",
-                    "Archivo temporal del navegador."
-                ],
-                answer: 0,
-                explanation: "Los ficheros .BAT (batch) contienen secuencias de comandos por lotes para DOS/Windows."
-            },
-            {
-                topic: "Tema 5 • Extensiones de archivos",
-                q: "Relaciona correctamente estas extensiones según los apuntes: .DRV, .LNK y .SCR",
-                options: [
-                    "Driver de hardware, Acceso directo y Salvapantallas.",
-                    "Documento Word, Enlace web y Script de Linux.",
-                    "Disco virtual, Linux Kernel y Seguridad.",
-                    "Archivo comprimido, Imagen y Sonido."
-                ],
-                answer: 0,
-                explanation: ".DRV = Driver de hardware; .LNK = Acceso directo (Link); .SCR = Ejecutable especial de salvapantallas."
-            },
-            {
-                topic: "Tema 5 • Extensiones de archivos",
-                q: "¿Qué son los archivos con extensión .CAB, .ZIP o .RAR?",
-                options: [
-                    "Archivos de configuración del sistema.",
-                    "Archivos comprimidos.",
-                    "Archivos de código objeto de compilación en C.",
-                    "Archivos de ayuda HTML."
-                ],
-                answer: 1,
-                explanation: "CAB (Cabinet), ZIP, RAR y ARJ son formatos de archivos comprimidos."
-            },
-            {
-                topic: "Tema 5 • Extensiones de archivos",
-                q: "¿Qué es un archivo con extensión .OBJ según el temario?",
-                options: [
-                    "Un objeto 3D de videojuegos.",
-                    "Un archivo de código objeto (intermedio en un proceso de compilación como en C).",
-                    "Un archivo de música sin compresión.",
-                    "Una presentación de PowerPoint."
-                ],
-                answer: 1,
-                explanation: "En lenguajes compilados como C, .OBJ es el archivo intermedio de código objeto generado antes del enlazado final."
-            },
-            {
-                topic: "Tema 5 • Atributos de archivos",
-                q: "¿Qué efecto tiene el atributo 'Sólo lectura' en un archivo?",
-                options: [
-                    "El archivo desaparece de la vista del explorador.",
-                    "El archivo se puede abrir y leer, pero no modificar.",
-                    "El archivo se borra tras cerrarlo.",
-                    "El archivo se ejecuta automáticamente al encender el PC."
-                ],
-                answer: 1,
-                explanation: "El atributo de sólo lectura protege el contenido frente a modificaciones accidentales."
-            },
-            {
-                topic: "Tema 5 • Atributos de archivos",
-                q: "¿Qué indica el atributo 'Archivo' (Archive) en las propiedades de un fichero?",
-                options: [
-                    "Que el fichero es una carpeta comprimida.",
-                    "Que el fichero ha sido modificado (útil para copias de seguridad).",
-                    "Que pertenece exclusivamente al núcleo del sistema.",
-                    "Que no tiene extensión."
-                ],
-                answer: 1,
-                explanation: "El atributo 'Archivo' marca si un fichero ha sido creado o modificado desde el último respaldo."
-            },
-            {
-                topic: "Tema 5 • Atributos de archivos",
-                q: "¿Qué atributos indican que un fichero no debe mostrarse normalmente y que pertenece al Sistema Operativo?",
-                options: [
-                    "Comprimido y Encriptado.",
-                    "Oculto y Sistema.",
-                    "Sólo lectura y Temporal.",
-                    "Ejecutable y Binario."
-                ],
-                answer: 1,
-                explanation: "'Oculto' evita que se muestre visiblemente y 'Sistema' identifica que es un fichero crítico del SO."
-            },
-
-            // --- TEMA 5: CLASIFICACIÓN DE SISTEMAS DE ARCHIVOS ---
-            {
-                topic: "Tema 5 • Clasificación de File Systems",
-                q: "¿Qué ventaja principal ofrece NTFS frente a FAT en sistemas Windows?",
-                options: [
-                    "Es más antiguo y compatible con disquetes de 1980.",
-                    "Es más rápido y seguro que FAT.",
-                    "No necesita formatearse nunca.",
-                    "Ocupa exactamente 0 bytes en el disco."
-                ],
-                answer: 1,
-                explanation: "NTFS mejora el rendimiento (velocidad), el tamaño máximo de archivos/particiones y la seguridad frente a FAT16/FAT32."
-            },
-            {
-                topic: "Tema 5 • Clasificación de File Systems",
-                q: "¿Cuáles de los siguientes son sistemas de archivos DE DISCO propios de Linux?",
-                options: [
-                    "FAT16, FAT32 y NTFS.",
-                    "ext2, ext3 y ext4.",
-                    "SMB y NSS.",
-                    "CDFS y UDF."
-                ],
-                answer: 1,
-                explanation: "La familia ext (ext2, ext3, ext4) es el estándar de sistemas de archivos de disco en Linux."
-            },
-            {
-                topic: "Tema 5 • Clasificación de File Systems",
-                q: "¿A qué categoría pertenecen SMB (Samba) y NSS (Novell NetWare)?",
-                options: [
-                    "Sistemas de archivos de propósito general.",
-                    "Sistemas de archivos de red.",
-                    "Sistemas de archivos ópticos.",
-                    "Particiones primarias de arranque."
-                ],
-                answer: 1,
-                explanation: "SMB y NSS permiten compartir y acceder a archivos a través de una red local."
-            },
-            {
-                topic: "Tema 5 • Clasificación de File Systems",
-                q: "¿Qué sistema de archivos de propósito general utilizan los discos CD-ROM?",
-                options: ["SWAP", "NTFS", "CDFS", "EXT4"],
-                answer: 2,
-                explanation: "CDFS (CD-ROM File System) es el sistema estándar utilizado en medios ópticos CD-ROM."
-            },
-            {
-                topic: "Tema 5 • Clasificación de File Systems",
-                q: "¿Qué es SWAP dentro de la clasificación de sistemas de archivos?",
-                options: [
-                    "Un sistema de archivos de red de Microsoft.",
-                    "Un sistema de archivos de propósito general usado en Linux como espacio de intercambio (memoria virtual).",
-                    "Un formato exclusivo para tarjetas de cámaras digitales.",
-                    "Un gestor de arranque antiguo de MS-DOS."
-                ],
-                answer: 1,
-                explanation: "SWAP es un sistema de archivos de propósito general empleado por Linux para gestionar el intercambio de memoria."
+                num: 15,
+                title: "15. Confección de tramas y control del flujo de datos",
+                badge: "Nivel 2",
+                items: [
+                    "<strong>Confección de tramas:</strong> nivel 2; se crean tramas (en tus apuntes pone <strong>64 bits</strong> según Ethernet IEEE 802.3; <em>recuerda revisar si tu profe dijo 64 bytes</em>) y se revisan errores.",
+                    "<strong>Control de flujo:</strong> el receptor avisa al emisor de cuándo y cuánto enviar para no saturarse y perder datos."
+                ]
             }
         ];
 
         // ==========================================
-        // 4. ESTADO Y LÓGICA DEL JUEGO INTERACTIVO
+        // 2. QUESTION BANK (5 OPTIONS EACH: A-E)
         // ==========================================
-        let currentQuestions = [...allQuestions];
-        let currentIndex = 0;
-        let userAnswers = new Array(currentQuestions.length).fill(null);
-        let streak = 0;
+        const questionBank = [
+            {
+                topic: "Apartado 1 · Conceptos importantes",
+                q: "¿Cómo se denomina una red en la que todos los ordenadores se comportan como clientes sin depender de un servidor central?",
+                options: [
+                    "Red cliente-servidor jerárquica",
+                    "Red entre iguales (P2P)",
+                    "Red troncal centralizada",
+                    "Red orientada a conexión dedicada",
+                    "Red de conmutación de circuitos"
+                ],
+                answer: 1,
+                explanation: "En una red entre iguales (P2P), todos los ordenadores actúan como clientes/pares sin un servidor central dedicado."
+            },
+            {
+                topic: "Apartado 2 · Razones para implementar una LAN",
+                q: "¿Cuál de las siguientes NO es una de las tres razones principales para implementar una red LAN según tus apuntes?",
+                options: [
+                    "Compartir información y trabajar de forma colectiva mediante carpetas compartidas",
+                    "Compartir hardware como impresoras en red para lograr un ahorro económico",
+                    "Mejorar la seguridad mediante antivirus corporativos o firewall de hardware/software",
+                    "Obtener direcciones IP públicas gratuitas e ilimitadas del operador ISP",
+                    "Agilizar el trabajo en grupo sobre documentos compartidos en la red local"
+                ],
+                answer: 3,
+                explanation: "Las 3 razones son: compartir información/trabajo colectivo, compartir hardware y mejorar la seguridad. Las IP públicas las asigna el ISP."
+            },
+            {
+                topic: "Apartado 3 · Topología de red",
+                q: "¿Qué ocurre en una topología en estrella si falla el cable o enlace individual de uno de los equipos conectados al switch?",
+                options: [
+                    "Toda la red deja de funcionar inmediatamente al romperse el troncal",
+                    "Solo pierde conexión ese equipo, mientras el resto sigue funcionando",
+                    "Se producen colisiones continuas entre todos los demás ordenadores",
+                    "Los paquetes dejan de llevar número de secuencia en el nivel de red",
+                    "El switch se convierte automáticamente en una red en bus"
+                ],
+                answer: 1,
+                explanation: "En estrella todos se conectan a un nodo central (switch); si falla el enlace de un equipo, solo falla ese equipo."
+            },
+            {
+                topic: "Apartado 3 · Topología de red",
+                q: "¿Cuál es el principal problema de una topología en bus si se rompe el cable troncal común?",
+                options: [
+                    "Solo deja de funcionar el último ordenador conectado",
+                    "La red pasa automáticamente a funcionar como anillo cerrado",
+                    "Toda la red deja de funcionar al compartir el mismo cable troncal",
+                    "El servidor DHCP reasigna todas las direcciones IP públicas",
+                    "Aumenta la velocidad al haber menos equipos transmitiendo"
+                ],
+                answer: 2,
+                explanation: "En la topología en bus todos comparten un único cable troncal; si se rompe, cae toda la red."
+            },
+            {
+                topic: "Apartado 4 · Concepto de capa o nivel",
+                q: "¿Cómo interactúan las capas o niveles en una arquitectura de comunicaciones de red?",
+                options: [
+                    "Cada capa funciona aislada sin comunicarse con ninguna otra",
+                    "La capa 7 da servicio directamente a la capa 1 saltándose las intermedias",
+                    "Cada capa ofrece servicios a la capa superior y utiliza los servicios de la inferior",
+                    "Todas las capas se encargan exactamente de definir el voltaje de los cables",
+                    "Solo existen 3 capas: física, IP y navegador web"
+                ],
+                answer: 2,
+                explanation: "Dividir en capas (1 a 7) permite que cada capa ofrezca servicios a la superior y utilice los de la inferior."
+            },
+            {
+                topic: "Apartado 5 · Servicios de OSI",
+                q: "¿Cómo funciona un servicio NO orientado a conexión (sin conexión) en OSI, similar a Internet o al correo postal?",
+                options: [
+                    "Abre un circuito físico exclusivo antes de enviar y los datos nunca se desordenan",
+                    "Divide el mensaje en paquetes numerados que van por distintas rutas y se reordenan en destino",
+                    "Envía todo el mensaje en un único bit sin dirección de origen ni destino",
+                    "Impide que los paquetes pasen por más de un router",
+                    "Solo permite transmitir si el receptor envía primero su dirección MAC"
+                ],
+                answer: 1,
+                explanation: "En servicios sin conexión no hay circuito único previo: los paquetes llevan número de secuencia, siguen rutas distintas y se reordenan en destino."
+            },
+            {
+                topic: "Apartado 6 · Los siete niveles de OSI",
+                q: "¿Qué nivel del modelo OSI se encarga de buscar la mejor ruta según el número de saltos y la congestión, trabajando con paquetes?",
+                options: [
+                    "Nivel 1 – Físico",
+                    "Nivel 2 – Enlace de datos",
+                    "Nivel 3 – Red",
+                    "Nivel 5 – Sesión",
+                    "Nivel 6 – Presentación"
+                ],
+                answer: 2,
+                explanation: "El Nivel 3 (Red) busca el mejor camino según saltos y congestión, y su unidad de información es el paquete."
+            },
+            {
+                topic: "Apartado 6 · Los siete niveles de OSI",
+                q: "¿Qué nivel del modelo OSI define cómo se representa la información (por ejemplo ASCII, compresión o cifrado)?",
+                options: [
+                    "Nivel 2 – Enlace de datos",
+                    "Nivel 3 – Red",
+                    "Nivel 4 – Transporte",
+                    "Nivel 6 – Presentación",
+                    "Nivel 7 – Aplicación"
+                ],
+                answer: 3,
+                explanation: "El Nivel 6 (Presentación) define el formato de representación de datos (ASCII, compresión, cifrado)."
+            },
+            {
+                topic: "Apartado 6 · Los siete niveles de OSI",
+                q: "¿Cuál es la unidad de información del Nivel 2 (Enlace de datos) del modelo OSI?",
+                options: [
+                    "Bit",
+                    "Trama",
+                    "Paquete",
+                    "Socket",
+                    "Salto"
+                ],
+                answer: 1,
+                explanation: "Nivel 1 = bit, Nivel 2 (Enlace de datos) = trama, Nivel 3 (Red) = paquete."
+            },
+            {
+                topic: "Apartado 7 · Direccionamiento IPv4",
+                q: "¿De cuántos bits consta una dirección IPv4 y cómo se agrupa habitualmente?",
+                options: [
+                    "48 bits divididos en 12 dígitos hexadecimales",
+                    "32 bits divididos en 4 bytes (octetos) de 8 bits, de 0 a 255",
+                    "64 bits divididos en 8 bloques decimales",
+                    "16 bits divididos en 2 octetos de red y 2 de MAC",
+                    "128 bits divididos en 4 grupos de 32 bits"
+                ],
+                answer: 1,
+                explanation: "Una dirección IPv4 tiene 32 bits agrupados en 4 bytes (octetos) de 8 bits, con valores decimales entre 0 y 255."
+            },
+            {
+                topic: "Apartado 7 · Direccionamiento IPv4",
+                q: "¿Cuál es el rango del primer octeto y la máscara por defecto de una dirección IPv4 de Clase B?",
+                options: [
+                    "0 – 127 con máscara 255.0.0.0",
+                    "128 – 191 con máscara 255.255.0.0",
+                    "192 – 223 con máscara 255.255.255.0",
+                    "172 – 255 con máscara 255.255.255.255",
+                    "10 – 127 con máscara 255.255.0.0"
+                ],
+                answer: 1,
+                explanation: "La Clase B abarca del 128 al 191 en el primer octeto y su máscara por defecto es 255.255.0.0 (2^14 redes y 2^16 - 2 hosts)."
+            },
+            {
+                topic: "Apartado 8 · IP públicas vs. privadas",
+                q: "¿Cuál de las siguientes direcciones pertenece al rango estandarizado de IP privada de Clase B?",
+                options: [
+                    "10.25.4.1",
+                    "172.20.10.5",
+                    "172.40.10.5",
+                    "192.168.1.1",
+                    "80.23.223.37"
+                ],
+                answer: 1,
+                explanation: "El rango privado de Clase B es 172.16.0.0 – 172.31.255.255. Por eso 172.20.10.5 es privada y 172.40.10.5 es pública."
+            },
+            {
+                topic: "Apartado 9 · IP fijas vs. dinámicas",
+                q: "¿Qué protocolo o servicio del router asigna automáticamente una dirección IP privada dinámica a los equipos de una LAN?",
+                options: [
+                    "ARP",
+                    "ICMP",
+                    "DHCP",
+                    "CSMA/CD",
+                    "FTP"
+                ],
+                answer: 2,
+                explanation: "Cuando elegimos IP privada dinámica, el router la asigna automáticamente mediante el servidor DHCP."
+            },
+            {
+                topic: "Apartado 10 · Máscara de subred",
+                q: "En una máscara de subred de 32 bits, ¿qué indican los bits puestos a 1 y los bits puestos a 0?",
+                options: [
+                    "Los 1 indican la parte de host y los 0 la parte de red",
+                    "Los 1 indican la parte de red y los 0 la parte de host",
+                    "Los 1 indican IP pública y los 0 indican IP privada",
+                    "Los 1 indican puerto abierto y los 0 puerto cerrado",
+                    "Los 1 indican protocolo TCP y los 0 protocolo UDP"
+                ],
+                answer: 1,
+                explanation: "La máscara de subred (32 bits) separa la parte de red (bits en 1 / 255) de la parte de host (bits en 0)."
+            },
+            {
+                topic: "Apartado 11 · Regla para crear LAN",
+                q: "Según el Problema 1 de tus apuntes, si el router tiene IP privada 172.16.0.1 y máscara 255.255.0.0, ¿qué IP estática es válida para PC1?",
+                options: [
+                    "192.168.0.2",
+                    "172.16.0.1",
+                    "172.16.0.2",
+                    "172.17.0.2",
+                    "80.23.223.38"
+                ],
+                answer: 2,
+                explanation: "Con máscara 255.255.0.0 deben coincidir los dos primeros octetos (172.16) y tener distinto host sin repetir el .0.1 del router: 172.16.0.2 es válida."
+            },
+            {
+                topic: "Apartado 11 · Regla para crear LAN",
+                q: "¿Qué dos condiciones deben cumplirse obligatoriamente para que dos dispositivos estén en la misma red LAN?",
+                options: [
+                    "Tener la misma dirección MAC y distinto servidor DNS",
+                    "Tener el mismo número de red y distinto número de host",
+                    "Tener distinta máscara de subred y el mismo número de host",
+                    "Tener IP pública estática y usar cable coaxial",
+                    "Tener el mismo número de puerto y distinto protocolo IP"
+                ],
+                answer: 1,
+                explanation: "Regla para crear LAN: 1) Mismo número de red y 2) Distinto número de host."
+            },
+            {
+                topic: "Apartado 12 · Comandos de red (CMD)",
+                q: "¿Qué comando de CMD nos indica la cantidad de routers (saltos) por los que pasa un paquete hasta llegar a su destino?",
+                options: [
+                    "ipconfig /all",
+                    "netstat",
+                    "tracert",
+                    "ping",
+                    "arp -a"
+                ],
+                answer: 2,
+                explanation: "El comando tracert muestra los saltos (routers) intermedios hasta el destino."
+            },
+            {
+                topic: "Apartado 12 · Comandos de red (CMD)",
+                q: "Si te quedas sin Internet y tras hacer ipconfig haces ping a la IP del router y SÍ contesta, pero no puedes navegar por nombres web, ¿cuál es el siguiente paso de diagnóstico en tus apuntes?",
+                options: [
+                    "Cambiar la dirección MAC de la tarjeta de red",
+                    "Comprobar si responde el DNS o cambiar el servidor DNS",
+                    "Pasar la red de topología en estrella a topología en bus",
+                    "Desactivar el protocolo IP de nivel 3",
+                    "Cambiar el puerto HTTP del 80 al 21"
+                ],
+                answer: 1,
+                explanation: "Si el router responde al ping pero no navegas, se comprueba el DNS (ping a IP externa/DNS o cambio de DNS)."
+            },
+            {
+                topic: "Apartado 13 · Principales protocolos y puertos",
+                q: "¿Qué protocolo de nivel 4 NO garantiza que los paquetes lleguen a su destino porque prioriza la velocidad (usado en juegos en red)?",
+                options: [
+                    "TCP",
+                    "UDP",
+                    "ICMP",
+                    "ARP",
+                    "IP"
+                ],
+                answer: 1,
+                explanation: "UDP es de nivel 4, sin garantía de entrega ni retransmisiones; prioriza la velocidad y se usa en juegos en red."
+            },
+            {
+                topic: "Apartado 13 · Principales protocolos y puertos",
+                q: "¿Cómo averigua el protocolo ARP la dirección MAC (48 bits) de un equipo conociendo su IP en la red local?",
+                options: [
+                    "Consultando al servidor DNS de Google (8.8.8.8)",
+                    "Enviando un paquete masivo broadcast a toda la red; el dueño de la IP responde con su MAC",
+                    "Restando 255 al último octeto de la máscara de subred",
+                    "Mediante un mensaje ICMP de Tiempo excedido",
+                    "Abriendo el puerto 443 por TCP"
+                ],
+                answer: 1,
+                explanation: "ARP envía un paquete broadcast a todos los dispositivos de la red con la IP destino, y el destinatario responde enviando su dirección MAC."
+            },
+            {
+                topic: "Apartado 13 · Principales protocolos y puertos",
+                q: "¿Cuál es la correspondencia correcta de puertos conocidos que aparece en tus apuntes?",
+                options: [
+                    "HTTP = 21, HTTPS = 80, FTP = 443",
+                    "HTTP = 80, HTTPS = 443, FTP = 21",
+                    "HTTP = 443, HTTPS = 21, FTP = 80",
+                    "HTTP = 80, HTTPS = 25, FTP = 110",
+                    "HTTP = 53, HTTPS = 443, FTP = 80"
+                ],
+                answer: 1,
+                explanation: "Los puertos conocidos anotados en tu libreta son: HTTP = 80, HTTPS = 443 y FTP = 21."
+            },
+            {
+                topic: "Apartado 13 · Principales protocolos y puertos",
+                q: "¿Qué mensaje emite el protocolo ICMP cuando un router no logra encaminar un paquete y su contador de vida (TTL) llega a 0?",
+                options: [
+                    "Colisión detectada en el canal",
+                    "Tiempo excedido",
+                    "Retransmisión TCP solicitada",
+                    "Broadcast MAC completado",
+                    "Control de flujo saturado"
+                ],
+                answer: 1,
+                explanation: "ICMP emite 'Tiempo excedido' cuando el contador de vida (TTL) del paquete llega a 0 y se elimina de la red."
+            },
+            {
+                topic: "Apartado 14 · Protocolos de acceso al medio",
+                q: "¿Cuál es la diferencia fundamental entre CSMA/CD y CSMA/CA?",
+                options: [
+                    "CSMA/CD es para Wi-Fi y CSMA/CA es exclusivo para cable coaxial",
+                    "CSMA/CD no evita colisiones (las detecta al transmitir), mientras que CSMA/CA se usa en Wi-Fi para evitarlas antes de transmitir",
+                    "CSMA/CD funciona en nivel 7 y CSMA/CA en nivel 3",
+                    "CSMA/CA provoca colisiones intencionadas para medir la velocidad",
+                    "No existe ninguna diferencia, ambos son protocolos de correo electrónico"
+                ],
+                answer: 1,
+                explanation: "CSMA/CD detecta colisiones mientras transmite (no las evita); CSMA/CA se utiliza en redes inalámbricas Wi-Fi para evitar colisiones."
+            },
+            {
+                topic: "Apartado 15 · Confección de tramas y control de flujo",
+                q: "¿Para qué sirve el control de flujo en el nivel 2?",
+                options: [
+                    "Para traducir nombres de dominio a direcciones IP",
+                    "Para que el receptor avise al emisor de cuándo y cuánto enviar y evitar saturarse y perder datos",
+                    "Para asignar direcciones IP privadas dinámicas",
+                    "Para calcular el número de saltos entre routers",
+                    "Para cifrar los datos con ASCII en la capa de presentación"
+                ],
+                answer: 1,
+                explanation: "Cuando el transmisor envía más rápido de lo que el receptor absorbe, el control de flujo regula cuándo y cuánto enviar para no perder datos."
+            }
+        ];
 
-        function renderQuestion() {
-            const qObj = currentQuestions[currentIndex];
-            const total = currentQuestions.length;
+        // ==========================================
+        // 3. STATE & RENDER FUNCTIONS
+        // ==========================================
+        let currentQuiz = [];
+        let userAnswers = {};
+        let quizSubmitted = false;
 
-            // Actualizar textos superiores
-            document.getElementById('question-counter').textContent = `Pregunta ${currentIndex + 1} de ${total}`;
-            document.getElementById('question-topic').textContent = qObj.topic;
-            document.getElementById('question-text').textContent = qObj.q;
+        // Render Study Cards
+        function renderTopics(filterText = "") {
+            const container = document.getElementById("topics-container");
+            const query = filterText.trim().toLowerCase();
+            container.innerHTML = "";
 
-            // Actualizar barra de progreso
-            const progressPercent = ((currentIndex + 1) / total) * 100;
-            document.getElementById('progress-bar').style.width = `${progressPercent}%`;
+            const filtered = studyTopics.filter(t => {
+                if (!query) return true;
+                const inTitle = t.title.toLowerCase().includes(query);
+                const inItems = t.items.some(item => item.toLowerCase().includes(query));
+                return inTitle || inItems;
+            });
 
-            // Renderizar opciones
-            const optionsContainer = document.getElementById('options-container');
-            optionsContainer.innerHTML = '';
+            document.getElementById("topic-counter").textContent = `Mostrando ${filtered.length} de ${studyTopics.length} apartados`;
 
-            const letters = ['A', 'B', 'C', 'D'];
-            const alreadyAnswered = userAnswers[currentIndex] !== null;
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full bg-white dark:bg-slate-900 p-8 rounded-2xl border border-slate-200 dark:border-slate-800 text-center">
+                        <p class="text-slate-500 dark:text-slate-400 text-sm">No se encontraron apartados con "${filterText}".</p>
+                        <button onclick="resetSearch()" class="mt-3 px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-semibold">Mostrar todo el temario</button>
+                    </div>
+                `;
+                return;
+            }
 
-            qObj.options.forEach((optText, idx) => {
-                const btn = document.createElement('button');
-                btn.className = "w-full text-left p-4 rounded-xl border-2 transition-all flex items-start space-x-3 font-medium text-sm sm:text-base ";
+            filtered.forEach(topic => {
+                const isExam = topic.badge === "Examen" || topic.badge === "Práctica";
+                const badgeClass = isExam
+                    ? "bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300 border-amber-200 dark:border-amber-800"
+                    : "bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800";
 
-                if (!alreadyAnswered) {
-                    btn.className += "border-slate-200 dark:border-slate-700 hover:border-indigo-500 dark:hover:border-indigo-400 hover:bg-indigo-50/50 dark:hover:bg-slate-700/60 text-slate-800 dark:text-slate-200 cursor-pointer";
-                    btn.onclick = () => selectOption(idx);
-                } else {
-                    btn.disabled = true;
-                    const chosen = userAnswers[currentIndex];
-                    if (idx === qObj.answer) {
-                        // Respuesta correcta
-                        btn.className += "border-emerald-500 bg-emerald-50 dark:bg-emerald-900/30 text-emerald-900 dark:text-emerald-200";
-                    } else if (idx === chosen && chosen !== qObj.answer) {
-                        // Respuesta elegida incorrecta
-                        btn.className += "border-rose-500 bg-rose-50 dark:bg-rose-900/30 text-rose-900 dark:text-rose-200";
-                    } else {
-                        // Resto de opciones
-                        btn.className += "border-slate-200 dark:border-slate-700 opacity-50 text-slate-500 dark:text-slate-400";
+                const card = document.createElement("article");
+                card.className = "bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between";
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-start justify-between gap-2 mb-3 pb-2.5 border-b border-slate-100 dark:border-slate-800">
+                            <h3 class="font-bold text-base text-slate-900 dark:text-white leading-snug">${topic.title}</h3>
+                            <span class="shrink-0 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${badgeClass}">
+                                ${topic.badge}
+                            </span>
+                        </div>
+                        <ul class="space-y-2 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                            ${topic.items.map(item => `<li class="pl-3 border-l-2 border-indigo-400/60 dark:border-indigo-500/50">${item}</li>`).join("")}
+                        </ul>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function filterTopics() {
+            const val = document.getElementById("search-input").value;
+            renderTopics(val);
+        }
+
+        function resetSearch() {
+            document.getElementById("search-input").value = "";
+            renderTopics("");
+        }
+
+        // ==========================================
+        // 4. QUIZ ENGINE (5 OPTIONS A, B, C, D, E)
+        // ==========================================
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function startNewQuiz() {
+            const count = parseInt(document.getElementById("quiz-length").value, 10) || 15;
+            const shuffledQuestions = shuffleArray(questionBank).slice(0, Math.min(count, questionBank.length));
+
+            // Shuffle options inside each question while tracking the correct answer
+            currentQuiz = shuffledQuestions.map(qObj => {
+                const indexedOptions = qObj.options.map((text, idx) => ({
+                    text,
+                    isCorrect: idx === qObj.answer
+                }));
+                const mixedOptions = shuffleArray(indexedOptions);
+                return {
+                    topic: qObj.topic,
+                    q: qObj.q,
+                    options: mixedOptions.map(o => o.text),
+                    answer: mixedOptions.findIndex(o => o.isCorrect),
+                    explanation: qObj.explanation
+                };
+            });
+
+            userAnswers = {};
+            quizSubmitted = false;
+
+            document.getElementById("quiz-results-banner").classList.add("hidden");
+            document.getElementById("btn-submit-quiz").classList.remove("hidden");
+            document.getElementById("btn-retry-quiz").classList.add("hidden");
+
+            renderQuiz();
+            updateProgress();
+        }
+
+        function renderQuiz() {
+            const container = document.getElementById("quiz-questions-container");
+            container.innerHTML = "";
+            const letters = ["A", "B", "C", "D", "E"];
+
+            currentQuiz.forEach((item, qIndex) => {
+                const card = document.createElement("div");
+                card.id = `q-card-${qIndex}`;
+                card.className = "bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm transition-colors";
+
+                let optionsHtml = item.options.map((optText, optIndex) => {
+                    const isSelected = userAnswers[qIndex] === optIndex;
+                    let btnStyle = "border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/50 hover:bg-indigo-50/70 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200";
+                    let letterStyle = "bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200 border-slate-300 dark:border-slate-600";
+
+                    if (!quizSubmitted && isSelected) {
+                        btnStyle = "border-indigo-500 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-950 dark:text-indigo-100 ring-1 ring-indigo-500";
+                        letterStyle = "bg-indigo-600 text-white border-indigo-600";
+                    } else if (quizSubmitted) {
+                        if (optIndex === item.answer) {
+                            btnStyle = "border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-950 dark:text-emerald-100 ring-1 ring-emerald-500";
+                            letterStyle = "bg-emerald-600 text-white border-emerald-600";
+                        } else if (isSelected && optIndex !== item.answer) {
+                            btnStyle = "border-rose-500 bg-rose-50 dark:bg-rose-950/50 text-rose-950 dark:text-rose-100 ring-1 ring-rose-500";
+                            letterStyle = "bg-rose-600 text-white border-rose-600";
+                        } else {
+                            btnStyle = "border-slate-200 dark:border-slate-800 opacity-60 text-slate-600 dark:text-slate-400";
+                        }
+                    }
+
+                    return `
+                        <button type="button" onclick="selectOption(${qIndex}, ${optIndex})" ${quizSubmitted ? "disabled" : ""}
+                            class="w-full text-left p-3 rounded-xl border transition-all flex items-start gap-3 ${btnStyle}">
+                            <span class="shrink-0 w-7 h-7 rounded-lg border flex items-center justify-center text-xs font-bold ${letterStyle}">
+                                ${letters[optIndex]}
+                            </span>
+                            <span class="text-sm leading-snug pt-0.5">${optText}</span>
+                        </button>
+                    `;
+                }).join("");
+
+                let feedbackHtml = "";
+                if (quizSubmitted) {
+                    const isRight = userAnswers[qIndex] === item.answer;
+                    const boxClass = isRight
+                        ? "bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200"
+                        : "bg-rose-50 dark:bg-rose-950/40 border-rose-200 dark:border-rose-800 text-rose-900 dark:text-rose-200";
+                    feedbackHtml = `
+                        <div class="mt-4 p-3.5 rounded-xl border text-xs sm:text-sm ${boxClass}">
+                            <strong>${isRight ? "✅ ¡Correcta!" : `❌ Incorrecta (Respuesta correcta: ${letters[item.answer]})`}</strong>
+                            <p class="mt-1 opacity-90">${item.explanation}</p>
+                        </div>
+                    `;
+                }
+
+                card.innerHTML = `
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <span class="text-xs font-semibold text-indigo-600 dark:text-indigo-400">${item.topic}</span>
+                        <span class="text-xs font-medium text-slate-400">Pregunta ${qIndex + 1} de ${currentQuiz.length}</span>
+                    </div>
+                    <h4 class="text-base font-bold text-slate-900 dark:text-white mb-4 leading-snug">${item.q}</h4>
+                    <div class="space-y-2.5">
+                        ${optionsHtml}
+                    </div>
+                    ${feedbackHtml}
+                `;
+
+                container.appendChild(card);
+            });
+        }
+
+        function selectOption(qIndex, optIndex) {
+            if (quizSubmitted) return;
+            userAnswers[qIndex] = optIndex;
+            renderQuiz();
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const answeredCount = Object.keys(userAnswers).length;
+            document.getElementById("answered-progress").textContent = `Respondidas: ${answeredCount} / ${currentQuiz.length}`;
+        }
+
+        function submitQuiz() {
+            const answeredCount = Object.keys(userAnswers).length;
+            if (answeredCount < currentQuiz.length) {
+                showToast(`Te faltan ${currentQuiz.length - answeredCount} preguntas por responder.`);
+                // Scroll to first unanswered question
+                for (let i = 0; i < currentQuiz.length; i++) {
+                    if (userAnswers[i] === undefined) {
+                        document.getElementById(`q-card-${i}`).scrollIntoView({ behavior: "smooth", block: "center" });
+                        break;
                     }
                 }
-
-                // Badge de letra
-                let badgeClass = "w-7 h-7 rounded-lg flex-shrink-0 flex items-center justify-center font-bold text-xs ";
-                if (!alreadyAnswered) {
-                    badgeClass += "bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300";
-                } else if (idx === qObj.answer) {
-                    badgeClass += "bg-emerald-500 text-white";
-                } else if (idx === userAnswers[currentIndex]) {
-                    badgeClass += "bg-rose-500 text-white";
-                } else {
-                    badgeClass += "bg-slate-100 dark:bg-slate-700 text-slate-500";
-                }
-
-                btn.innerHTML = `
-                    <span class="${badgeClass}">${letters[idx]}</span>
-                    <span class="pt-0.5">${optText}</span>
-                `;
-                optionsContainer.appendChild(btn);
-            });
-
-            // Mostrar/Ocultar Feedback
-            const feedbackBox = document.getElementById('feedback-box');
-            if (alreadyAnswered) {
-                const isCorrect = userAnswers[currentIndex] === qObj.answer;
-                feedbackBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'text-emerald-800', 'dark:bg-emerald-900/20', 'dark:border-emerald-800', 'dark:text-emerald-200', 'bg-rose-50', 'border-rose-200', 'text-rose-800', 'dark:bg-rose-900/20', 'dark:border-rose-800', 'dark:text-rose-200');
-                
-                if (isCorrect) {
-                    feedbackBox.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-800', 'dark:bg-emerald-900/20', 'dark:border-emerald-800', 'dark:text-emerald-200');
-                    document.getElementById('feedback-title').innerHTML = '<i class="fa-solid fa-circle-check mr-1.5"></i>¡Correcto!';
-                } else {
-                    feedbackBox.classList.add('bg-rose-50', 'border-rose-200', 'text-rose-800', 'dark:bg-rose-900/20', 'dark:border-rose-800', 'dark:text-rose-200');
-                    document.getElementById('feedback-title').innerHTML = '<i class="fa-solid fa-circle-xmark mr-1.5"></i>Incorrecto';
-                }
-                document.getElementById('feedback-text').textContent = qObj.explanation;
-            } else {
-                feedbackBox.classList.add('hidden');
+                return;
             }
 
-            // Estado de botones anterior / siguiente
-            document.getElementById('btn-prev').disabled = currentIndex === 0;
-            const btnNext = document.getElementById('btn-next');
-            if (currentIndex === total - 1) {
-                btnNext.innerHTML = 'Ver Resultados<i class="fa-solid fa-flag-checkered ml-1.5"></i>';
-            } else {
-                btnNext.innerHTML = 'Siguiente<i class="fa-solid fa-arrow-right ml-1.5"></i>';
-            }
-        }
-
-        function selectOption(optionIdx) {
-            if (userAnswers[currentIndex] !== null) return;
-
-            userAnswers[currentIndex] = optionIdx;
-            const isCorrect = optionIdx === currentQuestions[currentIndex].answer;
-
-            if (isCorrect) {
-                streak++;
-            } else {
-                streak = 0;
-            }
-
-            updateScoreboard();
-            renderQuestion();
-        }
-
-        function updateScoreboard() {
+            quizSubmitted = true;
             let correctCount = 0;
-            let wrongCount = 0;
-
-            userAnswers.forEach((ans, idx) => {
-                if (ans !== null) {
-                    if (ans === currentQuestions[idx].answer) correctCount++;
-                    else wrongCount++;
-                }
+            currentQuiz.forEach((item, idx) => {
+                if (userAnswers[idx] === item.answer) correctCount++;
             });
 
-            document.getElementById('score-correct').textContent = correctCount;
-            document.getElementById('score-wrong').textContent = wrongCount;
-            document.getElementById('score-streak').textContent = streak;
-        }
+            const grade = ((correctCount / currentQuiz.length) * 10).toFixed(2);
+            const passed = parseFloat(grade) >= 5;
 
-        function nextQuestion() {
-            if (currentIndex < currentQuestions.length - 1) {
-                currentIndex++;
-                renderQuestion();
+            const banner = document.getElementById("quiz-results-banner");
+            banner.classList.remove("hidden", "bg-emerald-50", "border-emerald-300", "text-emerald-950", "dark:bg-emerald-950/50", "dark:border-emerald-800", "dark:text-emerald-100", "bg-rose-50", "border-rose-300", "text-rose-950", "dark:bg-rose-950/50", "dark:border-rose-800", "dark:text-rose-100");
+
+            const badge = document.getElementById("score-badge");
+            if (passed) {
+                banner.classList.add("bg-emerald-50", "border-emerald-300", "text-emerald-950", "dark:bg-emerald-950/50", "dark:border-emerald-800", "dark:text-emerald-100");
+                badge.className = "inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-2 bg-emerald-600 text-white";
+                badge.textContent = "Aprobado";
+                document.getElementById("score-title").textContent = "¡Buen trabajo! Vas preparado para el examen.";
             } else {
-                showResults();
+                banner.classList.add("bg-rose-50", "border-rose-300", "text-rose-950", "dark:bg-rose-950/50", "dark:border-rose-800", "dark:text-rose-100");
+                badge.className = "inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-2 bg-rose-600 text-white";
+                badge.textContent = "Necesita repaso";
+                document.getElementById("score-title").textContent = "Repasa los fallos abajo e inténtalo de nuevo.";
             }
+
+            document.getElementById("score-subtitle").textContent = `Has acertado ${correctCount} de ${currentQuiz.length} preguntas.`;
+            document.getElementById("score-grade").textContent = grade;
+
+            document.getElementById("btn-submit-quiz").classList.add("hidden");
+            document.getElementById("btn-retry-quiz").classList.remove("hidden");
+
+            renderQuiz();
+            banner.scrollIntoView({ behavior: "smooth", block: "start" });
         }
 
-        function prevQuestion() {
-            if (currentIndex > 0) {
-                currentIndex--;
-                renderQuestion();
-            }
-        }
+        // ==========================================
+        // 5. TABS, DARK MODE & NOTIFICATIONS
+        // ==========================================
+        function switchTab(tab) {
+            const studyView = document.getElementById("view-study");
+            const quizView = document.getElementById("view-quiz");
+            const tabStudy = document.getElementById("tab-study");
+            const tabQuiz = document.getElementById("tab-quiz");
 
-        function showResults() {
-            document.getElementById('quiz-card').classList.add('hidden');
-            const resultsCard = document.getElementById('results-card');
-            resultsCard.classList.remove('hidden');
+            const activeClasses = ["bg-white", "dark:bg-slate-700", "text-indigo-600", "dark:text-indigo-400", "shadow-sm"];
+            const inactiveClasses = ["text-slate-600", "dark:text-slate-300", "hover:text-slate-900", "dark:hover:text-white"];
 
-            let correctCount = 0;
-            let wrongCount = 0;
-            userAnswers.forEach((ans, idx) => {
-                if (ans === currentQuestions[idx].answer) correctCount++;
-                else wrongCount++;
-            });
-
-            const total = currentQuestions.length;
-            const grade = ((correctCount / total) * 10).toFixed(1);
-
-            document.getElementById('final-correct').textContent = correctCount;
-            document.getElementById('final-wrong').textContent = wrongCount;
-            document.getElementById('final-grade').textContent = grade;
-
-            const btnRetryWrong = document.getElementById('btn-retry-wrong');
-            if (wrongCount === 0) {
-                btnRetryWrong.classList.add('hidden');
-                document.getElementById('result-message').textContent = "¡Brutal! Has acertado absolutamente todo. Estás más que preparado para mañana.";
+            if (tab === "study") {
+                studyView.classList.remove("hidden");
+                quizView.classList.add("hidden");
+                tabStudy.classList.add(...activeClasses);
+                tabStudy.classList.remove(...inactiveClasses);
+                tabQuiz.classList.remove(...activeClasses);
+                tabQuiz.classList.add(...inactiveClasses);
             } else {
-                btnRetryWrong.classList.remove('hidden');
-                document.getElementById('result-message').textContent = grade >= 5 
-                    ? "¡Buen trabajo! Ya tienes el aprobado, pero repasa los fallos para ir a por el 10." 
-                    : "Sigue practicando, repasa los fallos y verás cómo lo clavas en el examen.";
+                studyView.classList.add("hidden");
+                quizView.classList.remove("hidden");
+                tabQuiz.classList.add(...activeClasses);
+                tabQuiz.classList.remove(...inactiveClasses);
+                tabStudy.classList.remove(...activeClasses);
+                tabStudy.classList.add(...inactiveClasses);
+                if (currentQuiz.length === 0) startNewQuiz();
             }
         }
 
-        function shuffleArray(array) {
-            const arr = [...array];
-            for (let i = arr.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [arr[i], arr[j]] = [arr[j], arr[i]];
+        function toggleDarkMode() {
+            const html = document.documentElement;
+            const icon = document.getElementById("theme-icon");
+            html.classList.toggle("dark");
+            const isDark = html.classList.contains("dark");
+            icon.textContent = isDark ? "☀️" : "🌙";
+            localStorage.setItem("smr-redes-theme", isDark ? "dark" : "light");
+        }
+
+        function initTheme() {
+            const saved = localStorage.getItem("smr-redes-theme");
+            const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+            if (saved === "dark" || (!saved && prefersDark)) {
+                document.documentElement.classList.add("dark");
+                document.getElementById("theme-icon").textContent = "☀️";
             }
-            return arr;
         }
 
-        function shuffleAndRestart() {
-            currentQuestions = shuffleArray(allQuestions);
-            currentIndex = 0;
-            userAnswers = new Array(currentQuestions.length).fill(null);
-            streak = 0;
-            
-            document.getElementById('results-card').classList.add('hidden');
-            document.getElementById('quiz-card').classList.remove('hidden');
-            
-            updateScoreboard();
-            renderQuestion();
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById("toast-msg");
+            toast.textContent = message;
+            toast.classList.remove("hidden");
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add("hidden");
+            }, 3200);
         }
 
-        function retryWrongOnly() {
-            const wrongQuestions = currentQuestions.filter((q, idx) => userAnswers[idx] !== q.answer);
-            if (wrongQuestions.length === 0) return;
-
-            currentQuestions = shuffleArray(wrongQuestions);
-            currentIndex = 0;
-            userAnswers = new Array(currentQuestions.length).fill(null);
-            streak = 0;
-
-            document.getElementById('results-card').classList.add('hidden');
-            document.getElementById('quiz-card').classList.remove('hidden');
-
-            updateScoreboard();
-            renderQuestion();
-        }
-
-        // Inicializar al cargar la página
-        window.onload = function() {
+        // Initialize App
+        window.addEventListener("DOMContentLoaded", () => {
             initTheme();
-            renderQuestion();
-        };
+            renderTopics();
+        });
     </script>
 </body>
 </html>
